@@ -1,8 +1,8 @@
 {
-  "versionCode": 51,
-  "versionName": "0.5.44",
-  "apk": "https://gstandtv.github.io/GrandStand-0.5.44.apk",
-  "sha256": "9a4a08f72cfa2e2868f6133ef08fc1a0be7d694513356355cb79ea29ae8c6147",
+  "versionCode": 52,
+  "versionName": "0.5.45",
+  "apk": "https://gstandtv.github.io/GrandStand-0.5.45.apk",
+  "sha256": "279b05968afe55675489d9839b641955716108fae024a221fab848ce08527fda",
   "size": 45125704,
-  "notes": "Cricket schedule is more accurate. A Sheffield Shield or Big Bash match that's finished (or ended early) no longer shows as live on a TV channel that's since moved to other sport \u2014 it drops off once Cricket Australia marks it over. And Cricket Australia games that only have radio commentary (no video) no longer appear as a stream."
+  "notes": "Cricket live times are accurate. An Australian domestic match (Sheffield Shield, Big Bash, One-Day Cup) now only shows as live at the real first ball, following Cricket Australia's start time, instead of flipping to live up to an hour early when another listing jumps the gun."
 }
