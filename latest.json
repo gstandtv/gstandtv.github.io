@@ -1,8 +1,8 @@
 {
-  "versionCode": 52,
-  "versionName": "0.5.45",
-  "apk": "https://gstandtv.github.io/GrandStand-0.5.45.apk",
-  "sha256": "279b05968afe55675489d9839b641955716108fae024a221fab848ce08527fda",
-  "size": 45125704,
-  "notes": "Cricket live times are accurate. An Australian domestic match (Sheffield Shield, Big Bash, One-Day Cup) now only shows as live at the real first ball, following Cricket Australia's start time, instead of flipping to live up to an hour early when another listing jumps the gun."
+  "versionCode": 53,
+  "versionName": "0.5.46",
+  "apk": "https://gstandtv.github.io/GrandStand-0.5.46.apk",
+  "sha256": "ccc8835b85d406fae9b0fdb38980e29fb7f8affc68c2b7638e3b86d0337f729a",
+  "size": 45125708,
+  "notes": "watched.cx added as a backup for US/UK/Canadian channels (HBO, ESPN, Sky Sports, TSN, Willow...) plus F1 Channel, DAZN Ringside, Fubo Sports, FanDuel TV, Big 12, Premier League TV and HBO West in Live TV; Home's featured game now tests its links and plays the smoothest first."
 }
