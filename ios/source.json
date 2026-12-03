@@ -17,21 +17,21 @@
       "localizedDescription": "Live sport from every source in one place, free-to-air and sports channels, Twitch, full-game replays, and movies and TV shows (with a TorBox account).",
       "versions": [
         {
+          "version": "0.1.22",
+          "buildVersion": "23",
+          "size": 20516189,
+          "date": "2026-12-03T09:28:49Z",
+          "downloadURL": "https://gstandtv.github.io/ios/GrandStand-0.1.22.ipa",
+          "localizedDescription": "Big catch-up: Rugby, Motorsport and MLB replays; live games now test their links and play the smoothest first (Home's featured game too); Cricket Australia's free Shield and domestic streams; watched.cx as a backup for US/UK channels (HBO, ESPN, Sky Sports, TSN...) plus F1 Channel, DAZN Ringside and more in Live TV; box sites play again; many fixes.",
+          "minOSVersion": "16.0"
+        },
+        {
           "version": "0.1.20",
           "buildVersion": "21",
           "size": 20434439,
           "date": "2026-11-21T06:12:57Z",
           "downloadURL": "https://gstandtv.github.io/ios/GrandStand-0.1.20.ipa",
           "localizedDescription": "Movies & TV has been redone: Continue watching at the top, Movies on the left and TV Shows on the right, each opening its own page. New lists: Top new movies, In cinemas, Coming soon (with release dates), New seasons, Top rated, Kids & family, Crime & drama and Genres. A show's page now says when its next episode is on.",
-          "minOSVersion": "16.0"
-        },
-        {
-          "version": "0.1.19",
-          "buildVersion": "20",
-          "size": 20369876,
-          "date": "2026-11-20T09:14:28Z",
-          "downloadURL": "https://gstandtv.github.io/ios/GrandStand-0.1.19.ipa",
-          "localizedDescription": "Samsung TV Plus movie channels that won't play in Australia are no longer listed.",
           "minOSVersion": "16.0"
         }
       ],
