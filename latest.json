@@ -1,8 +1,8 @@
 {
-  "versionCode": 54,
-  "versionName": "0.5.47",
-  "apk": "https://gstandtv.github.io/GrandStand-0.5.47.apk",
-  "sha256": "3aa7d13a8cd601c4a44cdf87b776c5a3ac82a39779e47bc24748b01803e12a38",
-  "size": 45125704,
-  "notes": "Fixes GrandStand closing on start on 1 GB Firesticks (new in 0.5.46)"
+  "versionCode": 55,
+  "versionName": "0.5.48",
+  "apk": "https://gstandtv.github.io/GrandStand-0.5.48.apk",
+  "sha256": "7ccf9eb4888806f277ff7ad4d48fd9dc98afd18db596340b61974a9abc841275",
+  "size": 45125708,
+  "notes": "Fixes SBS channels not playing (ERROR_CODE_PARSING_CONTAINER_MALFORMED)"
 }
