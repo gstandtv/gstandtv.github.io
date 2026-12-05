@@ -1,8 +1,8 @@
 {
-  "versionCode": 55,
-  "versionName": "0.5.48",
-  "apk": "https://gstandtv.github.io/GrandStand-0.5.48.apk",
-  "sha256": "7ccf9eb4888806f277ff7ad4d48fd9dc98afd18db596340b61974a9abc841275",
-  "size": 45125708,
-  "notes": "Fixes SBS channels not playing (ERROR_CODE_PARSING_CONTAINER_MALFORMED)"
+  "versionCode": 56,
+  "versionName": "0.5.49",
+  "apk": "https://gstandtv.github.io/GrandStand-0.5.49.apk",
+  "sha256": "f8c88d2ab4f69d2f555fd2602225d083201a81583294ad5770f66fe6a60679ae",
+  "size": 45142092,
+  "notes": "Fixes Koori Knockout not playing; HBO and other US/UK backups no longer show the wrong channel's picture; ABC, CBS, FOX and NBC backups now match the guide; full cdnlivetv channels (Stan Sport etc.) are dimmed as Full right now, with a clearer message if picked"
 }
