@@ -1,8 +1,8 @@
 {
-  "versionCode": 53,
-  "versionName": "0.5.46",
-  "apk": "https://gstandtv.github.io/GrandStand-0.5.46.apk",
-  "sha256": "ccc8835b85d406fae9b0fdb38980e29fb7f8affc68c2b7638e3b86d0337f729a",
-  "size": 45125708,
-  "notes": "watched.cx added as a backup for US/UK/Canadian channels (HBO, ESPN, Sky Sports, TSN, Willow...) plus F1 Channel, DAZN Ringside, Fubo Sports, FanDuel TV, Big 12, Premier League TV and HBO West in Live TV; Home's featured game now tests its links and plays the smoothest first."
+  "versionCode": 54,
+  "versionName": "0.5.47",
+  "apk": "https://gstandtv.github.io/GrandStand-0.5.47.apk",
+  "sha256": "3aa7d13a8cd601c4a44cdf87b776c5a3ac82a39779e47bc24748b01803e12a38",
+  "size": 45125704,
+  "notes": "Fixes GrandStand closing on start on 1 GB Firesticks (new in 0.5.46)"
 }
