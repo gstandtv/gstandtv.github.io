@@ -9,6 +9,7 @@ Run every 6 hours by .github/workflows/lists.yml; the apps read the small file t
     tv.newSeasons    returning shows whose new season started in the last fortnight (TVmaze)
     tv.soon          new seasons and new series starting in the next 45 days (TVmaze)
     tv.topRated      all-time best (TMDB)
+    noCopies         IMDb ids the apps leave out of every list: no copy anywhere, long enough after release (copies.json keeps the answers)
 
 Every item: {"id": IMDb id, "kind": "movie"|"series", "name", "year", "poster", "note", "date"} with date the
 Australian (Sydney) day it lands, where there is one. The TMDB lists need TMDB_TOKEN (the API read access token);
@@ -235,6 +236,129 @@ def top_rated():
     return movies[:60], shows[:60]
 
 
+# ---------------------------------------------------------------- titles nobody has a copy of
+
+# The Cinemeta lists the apps show as they are (Browse.kt / Movies.swift): 50 titles each
+CINEMETA_GENRES = ['Action', 'Adventure', 'Animation', 'Comedy', 'Crime', 'Documentary', 'Drama', 'Family', 'Fantasy',
+                   'History', 'Horror', 'Mystery', 'Romance', 'Sci-Fi', 'Thriller', 'War', 'Western']
+TORRENTIO = 'https://torrentio.strem.fun/qualityfilter=scr,cam,unknown,480p,other'
+COPIES = os.path.join(os.path.dirname(OUT), 'copies.json')
+# Copies turn up within a day of an episode airing; a movie's date is usually its cinema release, and the streaming
+# release can be 6-16 weeks after that (user, 7 Dec 2026: "a month or two"), so movies get longer
+GRACE = {'movie': 120, 'series': 30}
+RECHECK_HAS = 7  # days: a title with copies is asked again weekly; one without, every run
+
+
+def cinemeta_lists():
+    paths = {'movie': ['top', f'year/genre={TODAY.year}'] + [f'top/genre={g}' for g in CINEMETA_GENRES],
+             'series': ['top', f'year/genre={TODAY.year}'] + [f'top/genre={g}' for g in CINEMETA_GENRES + ['Reality-TV', 'Game-Show']]}
+    metas = {}
+    for kind, ps in paths.items():
+        for p in ps:
+            try:
+                page = get(f'https://v3-cinemeta.strem.io/catalog/{kind}/{urllib.parse.quote(p, safe="/=")}.json') or {}
+            except Exception as e:
+                print(f'copies: list {kind}/{p}: {e!r}', file=sys.stderr)
+                continue
+            for m in page.get('metas', []):
+                if str(m.get('id', '')).startswith('tt'):
+                    metas.setdefault(m['id'], (kind, m))
+    return metas
+
+
+def parse_day(s):
+    try:
+        return datetime.date.fromisoformat((s or '')[:10])
+    except ValueError:
+        return None
+
+
+def streams(path):
+    return len((get(f'{TORRENTIO}/stream/{path}.json') or {}).get('streams', []))
+
+
+def has_copies(kind, m):
+    """(has any, the day it came out or its latest episode aired). A show counts if its first or latest aired
+    episode has a copy; a long-running one's first season isn't always shared."""
+    if kind == 'movie':
+        return streams(f"movie/{m['id']}") > 0, parse_day(m.get('released'))
+    aired = sorted((v for v in m.get('videos') or [] if (v.get('season') or 0) >= 1 and parse_day(v.get('released'))
+                    and parse_day(v.get('released')) <= TODAY), key=lambda v: (v['season'], v.get('episode') or 0))
+    if not aired:
+        return True, None  # nothing aired yet (or no episode list): left alone
+    for v in (aired[0], aired[-1]):
+        if streams(f"series/{m['id']}:{v['season']}:{v.get('episode') or 1}") > 0:
+            return True, parse_day(aired[-1]['released'])
+    return False, parse_day(aired[-1]['released'])
+
+
+def no_copies(lists):
+    """IMDb ids the apps leave out of their lists: nobody has shared a copy, and it's been out long enough that it
+    isn't coming. Answers are kept in copies.json so a run only asks about what's new or due."""
+    from concurrent.futures import ThreadPoolExecutor
+    cache = {}
+    if os.path.exists(COPIES):
+        try:
+            cache = json.load(open(COPIES, encoding='utf-8'))
+        except Exception:
+            pass
+    titles = cinemeta_lists()
+    # The site's own lists (not In cinemas / Coming soon: those aren't out yet by design)
+    for name, items in lists.items():
+        if name in ('movies.cinemas', 'movies.soon', 'tv.soon'):
+            continue
+        for i in items:
+            if i['id'] not in titles:
+                titles[i['id']] = None
+    today = TODAY.toordinal()
+
+    def due(id):
+        c = cache.get(id)
+        return not c or not c['ok'] or today - c['day'] >= RECHECK_HAS
+
+    def check(id):
+        try:
+            return check1(id)
+        except Exception as e:  # one slow or failing title is asked again next run
+            print(f'copies {id}: {e!r}', file=sys.stderr)
+            return id, None
+
+    def check1(id):
+        kind, m = titles[id] or (None, None)
+        if m is None:
+            # A site list's title: its Cinemeta entry for the dates and episodes
+            for k in ('movie', 'series'):
+                m = (get(f'https://v3-cinemeta.strem.io/meta/{k}/{id}.json') or {}).get('meta')
+                if m:
+                    kind = k
+                    break
+            if m is None:
+                return id, None
+        ok, when = has_copies(kind, m)
+        # Torrentio sometimes answers empty for a title it has (a busy moment), so "none" has to come up twice in a
+        # row (6 hours apart) before the title is hidden
+        misses = 0 if ok else (cache.get(id) or {}).get('misses', 0) + 1
+        return id, {'ok': ok, 'day': today, 'kind': kind, 'out': when.isoformat() if when else None, 'misses': misses}
+
+    todo = [id for id in titles if due(id)]
+    with ThreadPoolExecutor(6) as pool:
+        for id, r in pool.map(check, todo):
+            if r:
+                cache[id] = r
+    with open(COPIES, 'w', encoding='utf-8', newline='\n') as f:
+        json.dump(cache, f, separators=(',', ':'), sort_keys=True)
+    out = []
+    for id in titles:
+        c = cache.get(id)
+        if not c or c['ok'] or c.get('misses', 0) < 2:
+            continue
+        when = parse_day(c.get('out'))
+        if when and (TODAY - when).days >= GRACE.get(c.get('kind'), 120):
+            out.append(id)
+    print(f'copies: asked about {len(todo)} of {len(titles)}; {len(out)} have none', file=sys.stderr)
+    return sorted(out)
+
+
 # ----------------------------------------------------------------
 
 def main():
@@ -265,10 +389,18 @@ def main():
         lists['movies.topRated'], lists['tv.topRated'] = r if r else (old.get('movies.topRated', []), old.get('tv.topRated', []))
     for k, v in lists.items():
         print(f'{k}: {len(v)}', ', '.join(i['name'] for i in v[:4]))
-    if lists == old:
+    old_none = []
+    if os.path.exists(OUT):
+        try:
+            old_none = json.load(open(OUT, encoding='utf-8')).get('noCopies', [])
+        except Exception:
+            pass
+    none = build('noCopies', lambda: no_copies(lists))
+    none = old_none if none is None else none
+    if lists == old and none == old_none:
         print('no change')
         return
-    data = {'at': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'lists': lists}
+    data = {'at': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'lists': lists, 'noCopies': none}
     with open(OUT, 'w', encoding='utf-8', newline='\n') as f:
         json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
 
