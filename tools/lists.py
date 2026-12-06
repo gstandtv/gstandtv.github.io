@@ -273,21 +273,38 @@ def parse_day(s):
         return None
 
 
-def streams(path):
-    return len((get(f'{TORRENTIO}/stream/{path}.json') or {}).get('streams', []))
+TORRENTIO_SD = 'https://torrentio.strem.fun/qualityfilter=scr,cam'
+FOREIGN = re.compile(r'[Ѐ-ӿ]| / |\b(french|truefrench|vostfr|ita|spa|spanish|latino?|castellano|german|rus|dub|dual|multi\d*)\b', re.I)
+LOW = re.compile(r'\b(360|240)p?\b', re.I)
+
+
+def streams(path, name=''):
+    """How many copies the apps would offer: any HD one, else (shows made before HD, 7 Dec 2026) an English SD one
+    that's this title's (Torrentio files the odd other show under one) and better than 360p, as Torrentio.kt keeps."""
+    n = len((get(f'{TORRENTIO}/stream/{path}.json') or {}).get('streams', []))
+    if n:
+        return n
+    words = [w for w in re.split(r'[^a-z0-9]+', name.lower()) if len(w) >= 3 and w not in ('the', 'and', 'for', 'with', 'from', 'you', 'are', 'not', 'all')]
+    ok = 0
+    for s in (get(f'{TORRENTIO_SD}/stream/{path}.json') or {}).get('streams', []):
+        text = (s.get('title') or '') + ' ' + ((s.get('behaviorHints') or {}).get('filename') or '')
+        if FOREIGN.search(text) or LOW.search(text) or (words and not any(w in text.lower() for w in words)):
+            continue
+        ok += 1
+    return ok
 
 
 def has_copies(kind, m):
     """(has any, the day it came out or its latest episode aired). A show counts if its first or latest aired
     episode has a copy; a long-running one's first season isn't always shared."""
     if kind == 'movie':
-        return streams(f"movie/{m['id']}") > 0, parse_day(m.get('released'))
+        return streams(f"movie/{m['id']}", m.get('name') or '') > 0, parse_day(m.get('released'))
     aired = sorted((v for v in m.get('videos') or [] if (v.get('season') or 0) >= 1 and parse_day(v.get('released'))
                     and parse_day(v.get('released')) <= TODAY), key=lambda v: (v['season'], v.get('episode') or 0))
     if not aired:
         return True, None  # nothing aired yet (or no episode list): left alone
     for v in (aired[0], aired[-1]):
-        if streams(f"series/{m['id']}:{v['season']}:{v.get('episode') or 1}") > 0:
+        if streams(f"series/{m['id']}:{v['season']}:{v.get('episode') or 1}", m.get('name') or '') > 0:
             return True, parse_day(aired[-1]['released'])
     return False, parse_day(aired[-1]['released'])
 
