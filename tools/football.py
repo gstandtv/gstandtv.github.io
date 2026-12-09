@@ -282,9 +282,18 @@ def main():
     try:
         extra = fms(oldest, now + 3600, known)
         print(f"fullmatchsports: {len(extra)} games since {datetime.fromtimestamp(oldest, timezone.utc):%d %b}")
+        # Only the recent posts are read; its own games from before that stay until they're 45 days old
+        seen = {f["url"] for f in extra}
+        extra += [g for g in had.values() if g.get("fromFms") and g["at"] < oldest and g["url"] not in seen]
     except Exception as e:
-        print(f"fullmatchsports: {e}")
+        # It answers GitHub's servers 403 (10 Dec 2026; fine from home): keep what it gave before, its own games and
+        # the copies it added to footballorgin's (re-read above without them)
+        print(f"fullmatchsports: {e} (keeping its games and copies from before)")
         extra = [g for g in had.values() if g.get("fromFms")]
+        for g in games:
+            prev = had.get(g["url"])
+            if prev is not None:
+                join(g, json.loads(json.dumps(prev)))
     for f in extra:
         match = next((g for g in games if same_fixture(g, f)), None)
         if match is None:
@@ -297,7 +306,12 @@ def main():
     games = sorted((g for g in games if g["videos"] and g["at"] >= cutoff), key=lambda g: -g["at"])
     known = {k: v for k, v in known.items() if any(k == g["url"] for g in games) or k in {f["url"] for f in extra}}
     out = {"updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "games": games, "fmsOkru": known}
-    if old.get("games") == games:
+    # The apps take a file over 12 hours old for a job that's stopped, so a quiet day still gets a new date every 6
+    try:
+        age = now - datetime.strptime(old.get("updated", ""), "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).timestamp()
+    except ValueError:
+        age = float("inf")
+    if old.get("games") == games and age < 6 * 3600:
         print(f"no change ({len(games)} games)")
         return
     with open(OUT, "w", encoding="utf-8") as f:
