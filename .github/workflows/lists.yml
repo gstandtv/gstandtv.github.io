@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: lists
@@ -33,3 +34,12 @@ jobs:
           # A release may have landed meanwhile
           for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 10; done
           exit 1
+      # GitHub's timer hasn't been starting the hourly football and guide jobs, so start them here too
+      # (the PC's "GrandStand site jobs" task does the same every hour; see the Android project's tools/kick.py)
+      - name: Start the football and guide jobs
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run football.yml -R "$GITHUB_REPOSITORY" || true
+          gh workflow run guide.yml -R "$GITHUB_REPOSITORY" || true
