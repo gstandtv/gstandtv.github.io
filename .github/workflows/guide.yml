@@ -1,0 +1,39 @@
+name: guide
+# The Live TV guide for the apps (guide.json), every hour. See tools/guide.py.
+# Published to the guide-data branch as one commit, replaced each run (the site's own history doesn't grow), and read
+# from https://raw.githubusercontent.com/gstandtv/gstandtv.github.io/guide-data/guide.json
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: guide
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # Only the tools folder: the site carries every release's APK
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build guide.json
+        run: mkdir -p out && python tools/guide.py out/guide.json
+      - name: Publish
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          cd out
+          git init -q -b guide-data
+          git add guide.json
+          git -c user.name=gstandtv -c user.email=343703114+gstandtv@users.noreply.github.com commit -q -m "Live TV guide"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" guide-data
