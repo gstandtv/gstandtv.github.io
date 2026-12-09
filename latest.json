@@ -1,8 +1,8 @@
 {
-  "versionCode": 56,
-  "versionName": "0.5.49",
-  "apk": "https://gstandtv.github.io/GrandStand-0.5.49.apk",
-  "sha256": "f8c88d2ab4f69d2f555fd2602225d083201a81583294ad5770f66fe6a60679ae",
-  "size": 45142092,
-  "notes": "Fixes Koori Knockout not playing; HBO and other US/UK backups no longer show the wrong channel's picture; ABC, CBS, FOX and NBC backups now match the guide; full cdnlivetv channels (Stan Sport etc.) are dimmed as Full right now, with a clearer message if picked"
+  "versionCode": 57,
+  "versionName": "0.5.50",
+  "apk": "https://gstandtv.github.io/GrandStand-0.5.50.apk",
+  "sha256": "2a9729aee7b62e947bfc9ec9779719662bff4277d64215599639b6a0b6d1ece4",
+  "size": 45174856,
+  "notes": "New Upcoming & Replays tab, with full Football replays (Premier League, La Liga, Champions League and more). Test cricket on Seven now shows on the cricket games. The Live TV guide is fixed: it no longer gets stuck on old shows, and it's checked against a second guide every hour. Press Left while watching for a channel list, and split screen can now be filtered. A stream that fails tries again by itself every minute. Movies & TV: ticks for watched episodes, seasons and movies; subtitles and audio remembered; a Next episode button; titles with no copies are dimmed. The power button now fully closes GrandStand. Follow removed, and errors are in plain English."
 }
