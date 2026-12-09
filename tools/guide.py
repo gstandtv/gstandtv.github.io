@@ -67,19 +67,30 @@ DISPLAY = re.compile(r"<display-name[^>]*>([^<]+)<")
 ICON = re.compile(r'<icon src="([^"]+)"')
 
 
-def get(url, tries=3, timeout=120):
+def get(url, tries=3, timeout=60, budget=240):
+    """The body of [url] (unzipped), giving up on a download still going after [budget] seconds."""
     for i in range(tries):
+        t0 = time.time()
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Encoding": "gzip"})
+            chunks = []
             with urllib.request.urlopen(req, timeout=timeout) as r:
-                data = r.read()
+                while True:
+                    b = r.read(1 << 16)
+                    if not b:
+                        break
+                    chunks.append(b)
+                    if time.time() - t0 > budget:
+                        raise TimeoutError(f"still downloading after {budget} s")
+            data = b"".join(chunks)
+            print(f"  got {url.rsplit('/', 1)[-1]}: {len(data) // 1024} KB in {time.time() - t0:.0f} s", flush=True)
             if data[:2] == b"\x1f\x8b":
                 data = gzip.decompress(data)
             return data.decode("utf-8", "replace")
         except Exception as e:
             if i == tries - 1:
                 raise
-            print(f"  retry {url}: {e}")
+            print(f"  retry {url}: {e}", flush=True)
             time.sleep(5 * (i + 1))
 
 
@@ -198,7 +209,7 @@ def main():
 
     with ThreadPoolExecutor(8) as pool:
         jet_jobs = {f: pool.submit(read_jet, f) for f in FEEDS}
-        ref_jobs = {r: pool.submit(lambda r=r: read_xmltv(get(REF.format(r), timeout=300))) for r in REFS}
+        ref_jobs = {r: pool.submit(lambda r=r: read_xmltv(get(REF.format(r)))) for r in REFS}
         nz_job = pool.submit(lambda: read_xmltv(get(SKY_NZ)))
         jet = []
         for f, j in jet_jobs.items():

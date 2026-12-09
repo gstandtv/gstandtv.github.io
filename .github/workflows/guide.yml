@@ -27,7 +27,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Build guide.json
-        run: mkdir -p out && python tools/guide.py out/guide.json
+        run: mkdir -p out && python -u tools/guide.py out/guide.json
       - name: Publish
         env:
           TOKEN: ${{ github.token }}
