@@ -1,8 +1,8 @@
 {
-  "versionCode": 57,
-  "versionName": "0.5.50",
-  "apk": "https://gstandtv.github.io/GrandStand-0.5.50.apk",
-  "sha256": "2a9729aee7b62e947bfc9ec9779719662bff4277d64215599639b6a0b6d1ece4",
+  "versionCode": 58,
+  "versionName": "0.5.51",
+  "apk": "https://gstandtv.github.io/GrandStand-0.5.51.apk",
+  "sha256": "bc1370d2a7e0820bf3289b96e6ca4caeedfd249e50de506734e621edd9608ffc",
   "size": 45174856,
-  "notes": "New Upcoming & Replays tab, with full Football replays (Premier League, La Liga, Champions League and more). Test cricket on Seven now shows on the cricket games. The Live TV guide is fixed: it no longer gets stuck on old shows, and it's checked against a second guide every hour. Press Left while watching for a channel list, and split screen can now be filtered. A stream that fails tries again by itself every minute. Movies & TV: ticks for watched episodes, seasons and movies; subtitles and audio remembered; a Next episode button; titles with no copies are dimmed. The power button now fully closes GrandStand. Follow removed, and errors are in plain English."
+  "notes": "Fixes GrandStand closing as soon as it opened. Free-to-air games now show as live from the pre-game show (Seven's Test cricket from 12:30), and a game listed twice now shows once."
 }
