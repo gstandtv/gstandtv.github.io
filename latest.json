@@ -1,8 +1,8 @@
 {
-  "versionCode": 58,
-  "versionName": "0.5.51",
-  "apk": "https://gstandtv.github.io/GrandStand-0.5.51.apk",
-  "sha256": "bc1370d2a7e0820bf3289b96e6ca4caeedfd249e50de506734e621edd9608ffc",
+  "versionCode": 59,
+  "versionName": "0.5.52",
+  "apk": "https://gstandtv.github.io/GrandStand-0.5.52.apk",
+  "sha256": "8bb8f9fd3d63c09640322c2faf5a2687b37a0bb8b346c7cc292dcb548ca8d1dc",
   "size": 45174856,
-  "notes": "Fixes GrandStand closing as soon as it opened. Free-to-air games now show as live from the pre-game show (Seven's Test cricket from 12:30), and a game listed twice now shows once."
+  "notes": "New devices are now told to message their ID to @GrandStandApp on Telegram to get approved."
 }
