@@ -1,8 +1,8 @@
 {
-  "versionCode": 62,
-  "versionName": "0.5.55",
-  "apk": "https://gstandtv.github.io/GrandStand-0.5.55.apk",
-  "sha256": "b9d727fc93b632f515dd70a5cb7517aded6f681803324f53adbfc0ed6e944084",
+  "versionCode": 63,
+  "versionName": "0.5.56",
+  "apk": "https://gstandtv.github.io/GrandStand-0.5.56.apk",
+  "sha256": "3d97f0b521eeea30ae4f27937119dc7dda9f4facdff7d6a2fab6966e1ece4e9a",
   "size": 46430335,
-  "notes": "Fury v Joshua: the free prelims on YouTube with commentary, and fight streams with no sound now play instead of failing. One tile per boxing night. Over 1,400 Live TV channels with backup copies (Pluto TV and more), and Live TV opens on All. Sites your internet provider blocks now get through."
+  "notes": "College football (NCAA) is in Live Sport and Upcoming, with its US TV channels. The NFL tile is now American Football. Army v Navy is on Sunday at 7am."
 }
