@@ -2,9 +2,16 @@
   "version": 1,
   "moves": {},
   "off": [],
-  "updated": "2026-12-11T19:53:06Z",
+  "updated": "2026-12-11T20:07:57Z",
   "reports": "gs-r-bv9usd40g7tsmc",
   "hide": [
     "VIPROW:NETFLIX@fury joshua"
+  ],
+  "links": [
+    {
+      "game": "fury joshua",
+      "name": "YouTube \u00b7 Ring Magazine (free prelims, with sound)",
+      "url": "https://www.youtube.com/watch?v=vs1qYiOaZN4"
+    }
   ]
 }
