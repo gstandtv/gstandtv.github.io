@@ -43,3 +43,4 @@ jobs:
         run: |
           gh workflow run football.yml -R "$GITHUB_REPOSITORY" || true
           gh workflow run guide.yml -R "$GITHUB_REPOSITORY" || true
+          gh workflow run free.yml -R "$GITHUB_REPOSITORY" || true

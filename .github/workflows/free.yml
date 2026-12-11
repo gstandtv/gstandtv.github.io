@@ -1,0 +1,33 @@
+name: free
+# Live TV's free channels (free.json): Pluto TV + the iptv-org picks and backups. See tools/free.py.
+on:
+  schedule:
+    - cron: '41 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: free
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build free.json
+        run: python tools/free.py
+      - name: Publish if changed
+        run: |
+          git add free.json
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git -c user.name=gstandtv -c user.email=343703114+gstandtv@users.noreply.github.com commit -q -m "Free channels"
+          # A release may have landed meanwhile
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 10; done
+          exit 1

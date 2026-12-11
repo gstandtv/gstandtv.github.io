@@ -1,0 +1,1833 @@
+{
+ "_about": "GrandStand's picks from iptv-org (tools/free.py turns them into free.json). Chosen 11 Dec 2026 from a test from Australia: 'iptv' = English channels GrandStand didn't have; 'copies' = copies of channels it does have, each checked by eye against the guide (same channel, same feed and time zone, showing what the guide says). Rejected that day: CNN (US) showed CNN International, Discovery Turbo showed ESPNews, NHL Network is the NHL's FAST channel, West-coast feeds, local stations, other countries' versions, and 15 that wouldn't decode.",
+ "verified": "2026-12-11",
+ "iptv": [
+  {
+   "id": "SkyNewsExtra1.au",
+   "feed": "SD",
+   "name": "Sky News Extra 1",
+   "c": "AU",
+   "g": "NEWS"
+  },
+  {
+   "id": "SkyNewsExtra3.au",
+   "feed": "SD",
+   "name": "Sky News Extra 3",
+   "c": "AU",
+   "g": "NEWS"
+  },
+  {
+   "id": "tickerNews.au",
+   "feed": "SD",
+   "name": "ticker News",
+   "c": "AU",
+   "g": "NEWS"
+  },
+  {
+   "id": "C31Melbourne.au",
+   "feed": "SD",
+   "name": "C31 Melbourne",
+   "c": "AU",
+   "g": "GENERAL"
+  },
+  {
+   "id": "TalkTV.uk",
+   "feed": "SD",
+   "name": "TalkTV",
+   "c": "UK",
+   "g": "NEWS"
+  },
+  {
+   "id": "CNBCEurope.uk",
+   "feed": "SD",
+   "name": "CNBC Europe",
+   "c": "UK",
+   "g": "NEWS"
+  },
+  {
+   "id": "BBCDrama.uk",
+   "feed": "US",
+   "name": "BBC Drama",
+   "c": "UK",
+   "g": "ENTERTAINMENT"
+  },
+  {
+   "id": "BBCFirst.uk",
+   "feed": "Romania",
+   "name": "BBC First",
+   "c": "UK",
+   "g": "ENTERTAINMENT"
+  },
+  {
+   "id": "EurovisionSport.uk",
+   "feed": "Europe",
+   "name": "Eurovision Sport",
+   "c": "UK",
+   "g": "SPORT"
+  },
+  {
+   "id": "FIFAPlusWomen.uk",
+   "feed": "English",
+   "name": "FIFA+ Women",
+   "c": "UK",
+   "g": "SPORT"
+  },
+  {
+   "id": "HorseCountryTV.uk",
+   "feed": "SD",
+   "name": "Horse & Country TV",
+   "c": "UK",
+   "g": "SPORT"
+  },
+  {
+   "id": "StrongmanChampionsLeague.uk",
+   "feed": "SD",
+   "name": "Strongman Champions League",
+   "c": "UK",
+   "g": "SPORT"
+  },
+  {
+   "id": "SpaceLivepoweredbysen.uk",
+   "feed": "SD",
+   "name": "Space Live powered by sen",
+   "c": "UK",
+   "g": "DOCUMENTARY"
+  },
+  {
+   "id": "TraceUK.uk",
+   "feed": "HD",
+   "name": "Trace UK",
+   "c": "UK",
+   "g": "MUSIC"
+  },
+  {
+   "id": "BritAsiaTV.uk",
+   "feed": "HD",
+   "name": "Brit Asia TV",
+   "c": "UK",
+   "g": "MUSIC"
+  },
+  {
+   "id": "DisneyChannelEMEA.uk",
+   "feed": "SD",
+   "name": "Disney Channel EMEA",
+   "c": "UK",
+   "g": "KIDS"
+  },
+  {
+   "id": "JimJamEurope.uk",
+   "feed": "SD",
+   "name": "JimJam Europe",
+   "c": "UK",
+   "g": "KIDS"
+  },
+  {
+   "id": "NickelodeonGlobal.uk",
+   "feed": "SD",
+   "name": "Nickelodeon Global",
+   "c": "UK",
+   "g": "KIDS"
+  },
+  {
+   "id": "CityNewsCalgary.ca",
+   "feed": "SD",
+   "name": "CityNews Calgary",
+   "c": "CA",
+   "g": "NEWS"
+  },
+  {
+   "id": "CityNewsEdmonton.ca",
+   "feed": "SD",
+   "name": "CityNews Edmonton",
+   "c": "CA",
+   "g": "NEWS"
+  },
+  {
+   "id": "CityNewsToronto.ca",
+   "feed": "SD",
+   "name": "CityNews Toronto",
+   "c": "CA",
+   "g": "NEWS"
+  },
+  {
+   "id": "CityNewsVancouver.ca",
+   "feed": "SD",
+   "name": "CityNews Vancouver",
+   "c": "CA",
+   "g": "NEWS"
+  },
+  {
+   "id": "TSNTheOcho.ca",
+   "feed": "SD",
+   "name": "TSN The Ocho",
+   "c": "CA",
+   "g": "SPORT"
+  },
+  {
+   "id": "GamePlus.ca",
+   "feed": "SD",
+   "name": "Game+",
+   "c": "CA",
+   "g": "SPORT"
+  },
+  {
+   "id": "TheCowboyChannelCanada.ca",
+   "feed": "SD",
+   "name": "The Cowboy Channel Canada",
+   "c": "CA",
+   "g": "SPORT"
+  },
+  {
+   "id": "TVOKids.ca",
+   "feed": "SD",
+   "name": "TVOKids",
+   "c": "CA",
+   "g": "KIDS"
+  },
+  {
+   "id": "StingrayiConcerts.ca",
+   "feed": "HD",
+   "name": "Stingray iConcerts",
+   "c": "CA",
+   "g": "MUSIC"
+  },
+  {
+   "id": "ABCNewsLive1.us",
+   "feed": "SD",
+   "name": "ABC News Live 1",
+   "c": "US",
+   "g": "NEWS"
+  },
+  {
+   "id": "ABCNewsLive2.us",
+   "feed": "SD",
+   "name": "ABC News Live 2",
+   "c": "US",
+   "g": "NEWS"
+  },
+  {
+   "id": "ABCNewsLive3.us",
+   "feed": "SD",
+   "name": "ABC News Live 3",
+   "c": "US",
+   "g": "NEWS"
+  },
+  {
+   "id": "ABCNewsLive4.us",
+   "feed": "SD",
+   "name": "ABC News Live 4",
+   "c": "US",
+   "g": "NEWS"
+  },
+  {
+   "id": "ABCNewsLive5.us",
+   "feed": "SD",
+   "name": "ABC News Live 5",
+   "c": "US",
+   "g": "NEWS"
+  },
+  {
+   "id": "ABCNewsLive6.us",
+   "feed": "SD",
+   "name": "ABC News Live 6",
+   "c": "US",
+   "g": "NEWS"
+  },
+  {
+   "id": "ABCNewsLive7.us",
+   "feed": "SD",
+   "name": "ABC News Live 7",
+   "c": "US",
+   "g": "NEWS"
+  },
+  {
+   "id": "ABCNewsLive8.us",
+   "feed": "SD",
+   "name": "ABC News Live 8",
+   "c": "US",
+   "g": "NEWS"
+  },
+  {
+   "id": "ABCNewsLive9.us",
+   "feed": "SD",
+   "name": "ABC News Live 9",
+   "c": "US",
+   "g": "NEWS"
+  },
+  {
+   "id": "ABCNewsLive10.us",
+   "feed": "SD",
+   "name": "ABC News Live 10",
+   "c": "US",
+   "g": "NEWS"
+  },
+  {
+   "id": "ReutersTV.us",
+   "feed": "SD",
+   "name": "Reuters TV",
+   "c": "US",
+   "g": "NEWS"
+  },
+  {
+   "id": "EntertainmentTonight.us",
+   "feed": "SD",
+   "name": "Entertainment Tonight",
+   "c": "US",
+   "g": "ENTERTAINMENT"
+  },
+  {
+   "id": "TopStoriesbyNewsy.us",
+   "feed": "SD",
+   "name": "Top Stories by Newsy",
+   "c": "US",
+   "g": "NEWS"
+  },
+  {
+   "id": "VoATV.us",
+   "feed": "SD",
+   "name": "VoA TV",
+   "c": "US",
+   "g": "NEWS"
+  },
+  {
+   "id": "NTDTVEnglish.us",
+   "feed": "USA",
+   "name": "NTD TV English",
+   "c": "US",
+   "g": "NEWS"
+  },
+  {
+   "id": "SchwabNetwork.us",
+   "feed": "SD",
+   "name": "Schwab Network",
+   "c": "US",
+   "g": "NEWS"
+  },
+  {
+   "id": "TheGrioTV.us",
+   "feed": "SD",
+   "name": "TheGrio TV",
+   "c": "US",
+   "g": "NEWS"
+  },
+  {
+   "id": "VSiN.us",
+   "feed": "SD",
+   "name": "VSiN",
+   "c": "US",
+   "g": "SPORT"
+  },
+  {
+   "id": "FITE247.us",
+   "feed": "SD",
+   "name": "FITE 24/7",
+   "c": "US",
+   "g": "SPORT"
+  },
+  {
+   "id": "FloHockey.us",
+   "feed": "HD",
+   "name": "FloHockey",
+   "c": "US",
+   "g": "SPORT"
+  },
+  {
+   "id": "FloRacing.us",
+   "feed": "HD",
+   "name": "FloRacing",
+   "c": "US",
+   "g": "SPORT"
+  },
+  {
+   "id": "LacrosseTV.us",
+   "feed": "SD",
+   "name": "Lacrosse TV",
+   "c": "US",
+   "g": "SPORT"
+  },
+  {
+   "id": "OutdoorAmerica.us",
+   "feed": "SD",
+   "name": "Outdoor America",
+   "c": "US",
+   "g": "SPORT"
+  },
+  {
+   "id": "Strongman.us",
+   "feed": "UK",
+   "name": "Strongman",
+   "c": "US",
+   "g": "SPORT"
+  },
+  {
+   "id": "SwerveSports.us",
+   "feed": "SD",
+   "name": "Swerve Sports",
+   "c": "US",
+   "g": "SPORT"
+  },
+  {
+   "id": "XFCTV.us",
+   "feed": "SD",
+   "name": "XFC TV",
+   "c": "US",
+   "g": "SPORT"
+  },
+  {
+   "id": "Choppertown.us",
+   "feed": "SD",
+   "name": "Choppertown",
+   "c": "US",
+   "g": "SPORT"
+  },
+  {
+   "id": "DuckHuntingTV.us",
+   "feed": "SD",
+   "name": "Duck Hunting TV",
+   "c": "US",
+   "g": "SPORT"
+  },
+  {
+   "id": "SportsFirstTV.us",
+   "feed": "SD",
+   "name": "Sports First TV",
+   "c": "US",
+   "g": "SPORT"
+  },
+  {
+   "id": "AFV.us",
+   "feed": "SD",
+   "name": "AFV",
+   "c": "US",
+   "g": "ENTERTAINMENT"
+  },
+  {
+   "id": "AbsoluteRealitybyWETV.us",
+   "feed": "SD",
+   "name": "Absolute Reality by WE TV",
+   "c": "US",
+   "g": "ENTERTAINMENT"
+  },
+  {
+   "id": "AllRealitybyWEtv.us",
+   "feed": "SD",
+   "name": "All Reality by WE tv",
+   "c": "US",
+   "g": "ENTERTAINMENT"
+  },
+  {
+   "id": "BarkTV.us",
+   "feed": "SD",
+   "name": "Bark TV",
+   "c": "US",
+   "g": "ENTERTAINMENT"
+  },
+  {
+   "id": "CameraSmileTV.us",
+   "feed": "SD",
+   "name": "Camera Smile TV",
+   "c": "US",
+   "g": "ENTERTAINMENT"
+  },
+  {
+   "id": "Reelz.us",
+   "feed": "SD",
+   "name": "Reelz",
+   "c": "US",
+   "g": "ENTERTAINMENT"
+  },
+  {
+   "id": "DungeonTV.us",
+   "feed": "SD",
+   "name": "Dungeon TV",
+   "c": "US",
+   "g": "ENTERTAINMENT"
+  },
+  {
+   "id": "CelebritySceneTV.us",
+   "feed": "SD",
+   "name": "Celebrity Scene TV",
+   "c": "US",
+   "g": "ENTERTAINMENT"
+  },
+  {
+   "id": "KContentbyCJENM.us",
+   "feed": "SD",
+   "name": "K-Content by CJ ENM",
+   "c": "US",
+   "g": "ENTERTAINMENT"
+  },
+  {
+   "id": "StoryTelevision.us",
+   "feed": "KPVMLD",
+   "name": "Story Television",
+   "c": "US",
+   "g": "DOCUMENTARY"
+  },
+  {
+   "id": "Atlas.us",
+   "feed": "SD",
+   "name": "Atlas",
+   "c": "US",
+   "g": "DOCUMENTARY"
+  },
+  {
+   "id": "HistoryAsia.us",
+   "feed": "SD",
+   "name": "History Asia",
+   "c": "US",
+   "g": "DOCUMENTARY"
+  },
+  {
+   "id": "Cinevault80s.us",
+   "feed": "SD",
+   "name": "Cinevault 80s",
+   "c": "US",
+   "g": "MOVIES"
+  },
+  {
+   "id": "NOST.us",
+   "feed": "SD",
+   "name": "NOST",
+   "c": "US",
+   "g": "MOVIES"
+  },
+  {
+   "id": "SonyMovies.us",
+   "feed": "SD",
+   "name": "Sony Movies",
+   "c": "US",
+   "g": "MOVIES"
+  },
+  {
+   "id": "TheLoop.us",
+   "feed": "SD",
+   "name": "The Loop",
+   "c": "US",
+   "g": "ENTERTAINMENT"
+  },
+  {
+   "id": "WarnerTVAsia.us",
+   "feed": "SD",
+   "name": "Warner TV Asia",
+   "c": "US",
+   "g": "MOVIES"
+  },
+  {
+   "id": "WhiplashCinema.us",
+   "feed": "SD",
+   "name": "Whiplash Cinema",
+   "c": "US",
+   "g": "MOVIES"
+  },
+  {
+   "id": "Whiplash.us",
+   "feed": "HD",
+   "name": "Whiplash",
+   "c": "US",
+   "g": "MOVIES"
+  },
+  {
+   "id": "WhiplashII.us",
+   "feed": "SD",
+   "name": "Whiplash II",
+   "c": "US",
+   "g": "MOVIES"
+  },
+  {
+   "id": "CartoonCartoons.us",
+   "feed": "SD",
+   "name": "Cartoon Cartoons",
+   "c": "US",
+   "g": "KIDS"
+  },
+  {
+   "id": "GiggleMug.us",
+   "feed": "SD",
+   "name": "Giggle Mug",
+   "c": "US",
+   "g": "KIDS"
+  },
+  {
+   "id": "SkwadPlay.us",
+   "feed": "SD",
+   "name": "Skwad Play",
+   "c": "US",
+   "g": "KIDS"
+  },
+  {
+   "id": "SmurfTV.us",
+   "feed": "SD",
+   "name": "Smurf TV",
+   "c": "US",
+   "g": "KIDS"
+  },
+  {
+   "id": "ToonTime.us",
+   "feed": "SD",
+   "name": "Toon Time",
+   "c": "US",
+   "g": "KIDS"
+  },
+  {
+   "id": "ToonamiAftermath.us",
+   "feed": "East",
+   "name": "Toonami Aftermath",
+   "c": "US",
+   "g": "KIDS"
+  },
+  {
+   "id": "WatchitKID.us",
+   "feed": "SD",
+   "name": "Watch it KID!",
+   "c": "US",
+   "g": "KIDS"
+  },
+  {
+   "id": "AspireTVLife.us",
+   "feed": "SD",
+   "name": "Aspire TV Life",
+   "c": "US",
+   "g": "LIFESTYLE"
+  },
+  {
+   "id": "BetterHealthTV.us",
+   "feed": "SD",
+   "name": "Better Health TV",
+   "c": "US",
+   "g": "LIFESTYLE"
+  },
+  {
+   "id": "BetterLifeNatureChannel.us",
+   "feed": "SD",
+   "name": "Better Life Nature Channel",
+   "c": "US",
+   "g": "DOCUMENTARY"
+  },
+  {
+   "id": "CookingPanda.us",
+   "feed": "SD",
+   "name": "Cooking Panda",
+   "c": "US",
+   "g": "LIFESTYLE"
+  },
+  {
+   "id": "DroneTV.us",
+   "feed": "SD",
+   "name": "DroneTV",
+   "c": "US",
+   "g": "LIFESTYLE"
+  },
+  {
+   "id": "GlobalFashionChannel.us",
+   "feed": "SD",
+   "name": "Global Fashion Channel",
+   "c": "US",
+   "g": "LIFESTYLE"
+  },
+  {
+   "id": "MyDestinationTV.us",
+   "feed": "SD",
+   "name": "MyDestination.TV",
+   "c": "US",
+   "g": "LIFESTYLE"
+  },
+  {
+   "id": "ScreenDreams.us",
+   "feed": "SD",
+   "name": "Screen Dreams",
+   "c": "US",
+   "g": "LIFESTYLE"
+  },
+  {
+   "id": "SmartLifeStyleTV.us",
+   "feed": "SD",
+   "name": "Smart LifeStyle TV",
+   "c": "US",
+   "g": "LIFESTYLE"
+  },
+  {
+   "id": "RevryQueer.us",
+   "feed": "SD",
+   "name": "Revry Queer",
+   "c": "US",
+   "g": "ENTERTAINMENT"
+  },
+  {
+   "id": "WineWatchesWhiskey.us",
+   "feed": "HD",
+   "name": "Wine Watches & Whiskey",
+   "c": "US",
+   "g": "LIFESTYLE"
+  },
+  {
+   "id": "AKCTV.us",
+   "feed": "SD",
+   "name": "AKC TV",
+   "c": "US",
+   "g": "LIFESTYLE"
+  },
+  {
+   "id": "CMCUSACountryMusicChannel.us",
+   "feed": "SD",
+   "name": "CMC-USA Country Music Channel",
+   "c": "US",
+   "g": "MUSIC"
+  },
+  {
+   "id": "CaliforniaMusicChannel.us",
+   "feed": "SD",
+   "name": "California Music Channel",
+   "c": "US",
+   "g": "MUSIC"
+  },
+  {
+   "id": "ClubbingTV.us",
+   "feed": "UK",
+   "name": "Clubbing TV",
+   "c": "US",
+   "g": "MUSIC"
+  },
+  {
+   "id": "LIVExLIVE.us",
+   "feed": "SD",
+   "name": "LIVExLIVE",
+   "c": "US",
+   "g": "MUSIC"
+  },
+  {
+   "id": "VideoMixTV.us",
+   "feed": "SD",
+   "name": "Video Mix TV",
+   "c": "US",
+   "g": "MUSIC"
+  },
+  {
+   "id": "News24.au",
+   "feed": "SD",
+   "name": "Sky News Australia",
+   "c": "AU",
+   "g": "NEWS"
+  }
+ ],
+ "copies": [
+  {
+   "id": "3ABNInternational.us",
+   "feed": "SD",
+   "for": [
+    [
+     "3ABN International Network",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "3ABNKids.us",
+   "feed": "SD",
+   "for": [
+    [
+     "3ABN Kids Network",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "3ABNPraiseHimMusicNetwork.us",
+   "feed": "SD",
+   "for": [
+    [
+     "3ABN Praise Him Music",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "3ABNProclaimNetwork.us",
+   "feed": "SD",
+   "for": [
+    [
+     "3ABN Proclaim Network",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "ACCDigitalNetwork.us",
+   "feed": "SD",
+   "for": [
+    [
+     "ACC Digital Network",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "AceTV.us",
+   "feed": "SD",
+   "for": [
+    [
+     "ACE TV",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "AkaalChannel.uk",
+   "feed": "SD",
+   "for": [
+    [
+     "Akaal Channel",
+     "UK"
+    ]
+   ]
+  },
+  {
+   "id": "AmericanHeroesChannel.us",
+   "feed": "SD",
+   "for": [
+    [
+     "American Heroes Channel HD",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "AMGTV.us",
+   "feed": "SD",
+   "for": [
+    [
+     "AMG TV",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "AnimalPlanet.us",
+   "feed": "East",
+   "for": [
+    [
+     "Animal Planet HD",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "AWEPlus.us",
+   "feed": "SD",
+   "for": [
+    [
+     "AWE Plus",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "BabyFirst.us",
+   "feed": "US",
+   "for": [
+    [
+     "BabyFirst TV",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "BBCNews.uk",
+   "feed": "NorthAmerica",
+   "for": [
+    [
+     "BBC News (North America) HD",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "BigTenNetwork.us",
+   "feed": "SD",
+   "for": [
+    [
+     "Big Ten Network HD",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "Binge.us",
+   "feed": "SD",
+   "for": [
+    [
+     "BINGE-TV",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "BizTV.us",
+   "feed": "SD",
+   "for": [
+    [
+     "Biz TV",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "BloombergTV.us",
+   "feed": "US",
+   "for": [
+    [
+     "Bloomberg HD",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "Boomerang.us",
+   "feed": "SD",
+   "for": [
+    [
+     "Boomerang",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "Bounce.us",
+   "feed": "SD",
+   "for": [
+    [
+     "Bounce TV",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "Bravo.us",
+   "feed": "East",
+   "for": [
+    [
+     "Bravo HD",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "CarsTV.us",
+   "feed": "SD",
+   "for": [
+    [
+     "Cars TV HD",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "Charge.us",
+   "feed": "SD",
+   "for": [
+    [
+     "CHARGE!",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "CinemaxClassics.us",
+   "feed": "East",
+   "for": [
+    [
+     "Cinemax Classics",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "CinemaxHits.us",
+   "feed": "East",
+   "for": [
+    [
+     "Cinemax Hits",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "CMT.us",
+   "feed": "East",
+   "for": [
+    [
+     "CMT HD",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "CNNInternational.us",
+   "feed": "NorthAmerica",
+   "for": [
+    [
+     "CNN International",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "ComedyCentral.us",
+   "feed": "East",
+   "for": [
+    [
+     "Comedy Central HD",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "ComedyTV.us",
+   "feed": "SD",
+   "for": [
+    [
+     "Comedy.TV HD",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "Comet.us",
+   "feed": "SD",
+   "for": [
+    [
+     "Comet",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "CookingChannel.us",
+   "feed": "SD",
+   "for": [
+    [
+     "Cooking Channel HD",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "Create.us",
+   "feed": "WMPT",
+   "for": [
+    [
+     "Create",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "DestinationAmerica.us",
+   "feed": "SD",
+   "for": [
+    [
+     "Destination America HD",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "DiscoveryChannel.us",
+   "feed": "East",
+   "for": [
+    [
+     "Discovery Channel HD",
+     "US"
+    ],
+    [
+     "The Discovery Channel HD (Pacific)",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "DisneyChannel.us",
+   "feed": "East",
+   "for": [
+    [
+     "Disney Channel HD",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "DraftKingsNetwork.us",
+   "feed": "SD",
+   "for": [
+    [
+     "DraftKings Network",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "ESPN2.us",
+   "feed": "HD",
+   "for": [
+    [
+     "ESPN2 HD",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "ESPN8TheOcho.us",
+   "feed": "ESPN8TheOchoHD",
+   "for": [
+    [
+     "ESPN8 The Ocho",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "ESPN.us",
+   "feed": "HD",
+   "for": [
+    [
+     "ESPN HD",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "ESPNU.us",
+   "feed": "HD",
+   "for": [
+    [
+     "ESPNU HD",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "FaithWorldTV.uk",
+   "feed": "SD",
+   "for": [
+    [
+     "Faith World TV",
+     "UK"
+    ]
+   ]
+  },
+  {
+   "id": "FoodNetwork.us",
+   "feed": "East",
+   "for": [
+    [
+     "Food Network HD",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "FoxSportsNews.au",
+   "feed": "SD",
+   "for": [
+    [
+     "Fox Sports News",
+     "AU"
+    ]
+   ]
+  },
+  {
+   "id": "FreeSpeechTV.us",
+   "feed": "SD",
+   "for": [
+    [
+     "Free Speech TV",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "FunRoads.us",
+   "feed": "SD",
+   "for": [
+    [
+     "Fun Roads",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "Fuse.us",
+   "feed": "East",
+   "for": [
+    [
+     "Fuse HD",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "GameShowNetwork.us",
+   "feed": "East",
+   "for": [
+    [
+     "Game Show Network HD",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "GreatEntertainmentTelevision.us",
+   "feed": "SD",
+   "for": [
+    [
+     "Great Entertainment Television",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "HallmarkMystery.us",
+   "feed": "East",
+   "for": [
+    [
+     "Hallmark Mystery HD",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "HBCUGOSports.us",
+   "feed": "SD",
+   "for": [
+    [
+     "HBCUGO SPORTS",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "History.us",
+   "feed": "East",
+   "for": [
+    [
+     "History HD",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "HLN.us",
+   "feed": "SD",
+   "for": [
+    [
+     "HLN HD",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "HSN2.us",
+   "feed": "SD",
+   "for": [
+    [
+     "HSN2",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "IFC.us",
+   "feed": "East",
+   "for": [
+    [
+     "IFC HD",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "ImpactNetwork.us",
+   "feed": "SD",
+   "for": [
+    [
+     "Impact Network",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "INSP.us",
+   "feed": "SD",
+   "for": [
+    [
+     "INSP HD",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "InvestigationDiscovery.us",
+   "feed": "East",
+   "for": [
+    [
+     "Investigation Discovery HD",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "IONMystery.us",
+   "feed": "SD",
+   "for": [
+    [
+     "ION Mystery",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "JBS.us",
+   "feed": "SD",
+   "for": [
+    [
+     "JBS",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "JusticeCentralTV.us",
+   "feed": "SD",
+   "for": [
+    [
+     "Justice Central HD",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "MBCAmerica.us",
+   "feed": "SD",
+   "for": [
+    [
+     "MBC America",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "MeTVToons.us",
+   "feed": "SD",
+   "for": [
+    [
+     "MeTV Toons",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "Movies.us",
+   "feed": "KPVMLD",
+   "for": [
+    [
+     "Movies!",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "MTVLive.us",
+   "feed": "SD",
+   "for": [
+    [
+     "MTVLIVE",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "MUTV.uk",
+   "feed": "SD",
+   "for": [
+    [
+     "MUTV HD",
+     "UK"
+    ]
+   ]
+  },
+  {
+   "id": "NationalGeographic.us",
+   "feed": "East",
+   "for": [
+    [
+     "National Geographic HD",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "NBATV.us",
+   "feed": "SD",
+   "for": [
+    [
+     "NBA TV HD",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "NBCComedyVault.us",
+   "feed": "SD",
+   "for": [
+    [
+     "NBC Comedy Vault",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "NewsmaxTV.us",
+   "feed": "SD",
+   "for": [
+    [
+     "Newsmax TV HD",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "NickJr.us",
+   "feed": "East",
+   "for": [
+    [
+     "Nick Jr HD",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "NoorTV.uk",
+   "feed": "SD",
+   "for": [
+    [
+     "Noor TV",
+     "UK"
+    ]
+   ]
+  },
+  {
+   "id": "OneAmericaNewsNetwork.us",
+   "feed": "SD",
+   "for": [
+    [
+     "One America News Network HD",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "OutdoorChannel.us",
+   "feed": "HD",
+   "for": [
+    [
+     "Outdoor Channel HD",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "ParamountNetwork.us",
+   "feed": "East",
+   "for": [
+    [
+     "Paramount Network HD",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "PBSAmerica.uk",
+   "feed": "SD",
+   "for": [
+    [
+     "PBS America",
+     "UK"
+    ]
+   ]
+  },
+  {
+   "id": "PBSKids.us",
+   "feed": "SD",
+   "for": [
+    [
+     "PBS KIDS HD",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "PetsTV.us",
+   "feed": "SD",
+   "for": [
+    [
+     "Pets TV HD",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "PositivTV.us",
+   "feed": "SD",
+   "for": [
+    [
+     "Positiv TV",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "PursuitChannel.us",
+   "feed": "SD",
+   "for": [
+    [
+     "Pursuit Channel",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "QVC2.us",
+   "feed": "SD",
+   "for": [
+    [
+     "QVC2",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "QVC3.us",
+   "feed": "SD",
+   "for": [
+    [
+     "QVC3",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "QVC.uk",
+   "feed": "SD",
+   "for": [
+    [
+     "QVC HD",
+     "UK"
+    ]
+   ]
+  },
+  {
+   "id": "QVCExtra.uk",
+   "feed": "SD",
+   "for": [
+    [
+     "QVC Extra",
+     "UK"
+    ]
+   ]
+  },
+  {
+   "id": "QVCStyle.uk",
+   "feed": "SD",
+   "for": [
+    [
+     "QVC Style HD",
+     "UK"
+    ]
+   ]
+  },
+  {
+   "id": "RecipeTV.us",
+   "feed": "SD",
+   "for": [
+    [
+     "Recipe TV HD",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "Revolt.us",
+   "feed": "SD",
+   "for": [
+    [
+     "Revolt HD",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "Roar.us",
+   "feed": "SD",
+   "for": [
+    [
+     "ROAR TV",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "SangatTV.uk",
+   "feed": "SD",
+   "for": [
+    [
+     "Sangat",
+     "UK"
+    ]
+   ]
+  },
+  {
+   "id": "ScaresbyShudder.us",
+   "feed": "SD",
+   "for": [
+    [
+     "Scares by Shudder",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "ScrippsNews.us",
+   "feed": "SD",
+   "for": [
+    [
+     "Scripps News",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "SECNetwork.us",
+   "feed": "SD",
+   "for": [
+    [
+     "SEC Network HD",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "ShowtimeFamilyZone.us",
+   "feed": "East",
+   "for": [
+    [
+     "Showtime Familyzone HD",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "SkyNews.ie",
+   "feed": "SD",
+   "for": [
+    [
+     "Sky News HD",
+     "UK"
+    ],
+    [
+     "Sky News UK",
+     "AU"
+    ]
+   ]
+  },
+  {
+   "id": "SkyRacing1.au",
+   "feed": "SD",
+   "for": [
+    [
+     "Sky Racing 1",
+     "AU"
+    ]
+   ]
+  },
+  {
+   "id": "SkyRacing2.au",
+   "feed": "SD",
+   "for": [
+    [
+     "Sky Racing 2",
+     "AU"
+    ]
+   ]
+  },
+  {
+   "id": "StarzComedy.us",
+   "feed": "East",
+   "for": [
+    [
+     "Starz Comedy HD",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "StoriesbyAMC.us",
+   "feed": "SD",
+   "for": [
+    [
+     "Stories by AMC",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "SYFY.us",
+   "feed": "East",
+   "for": [
+    [
+     "Syfy HD",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "talkSPORT.uk",
+   "feed": "SD",
+   "for": [
+    [
+     "talkSPORT",
+     "UK"
+    ]
+   ]
+  },
+  {
+   "id": "TheArchive.us",
+   "feed": "SD",
+   "for": [
+    [
+     "The Archive",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "TheFirstTV.us",
+   "feed": "SD",
+   "for": [
+    [
+     "The First",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "TheNest.us",
+   "feed": "SD",
+   "for": [
+    [
+     "The Nest",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "TheWeatherChannel.us",
+   "feed": "SD",
+   "for": [
+    [
+     "The Weather Channel HD",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "TheWordNetwork.us",
+   "feed": "SD",
+   "for": [
+    [
+     "The Word Network",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "TJC.uk",
+   "feed": "SD",
+   "for": [
+    [
+     "TJC HD",
+     "UK"
+    ]
+   ]
+  },
+  {
+   "id": "TNT.us",
+   "feed": "East",
+   "for": [
+    [
+     "TNT HD",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "VevoLatino.us",
+   "feed": "SD",
+   "for": [
+    [
+     "Vevo Latino",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "VH1.us",
+   "feed": "East",
+   "for": [
+    [
+     "VH1 HD",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "VICETV.us",
+   "feed": "SD",
+   "for": [
+    [
+     "Vice HD",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "WeTV.us",
+   "feed": "East",
+   "for": [
+    [
+     "WE tv HD",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "WeatherNation.us",
+   "feed": "SD",
+   "for": [
+    [
+     "Weather Nation TV HD",
+     "US"
+    ]
+   ]
+  },
+  {
+   "id": "YesNetwork.us",
+   "feed": "SD",
+   "for": [
+    [
+     "Yes Network",
+     "US"
+    ]
+   ]
+  }
+ ]
+}
