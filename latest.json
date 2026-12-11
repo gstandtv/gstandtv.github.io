@@ -1,8 +1,8 @@
 {
-  "versionCode": 59,
-  "versionName": "0.5.52",
-  "apk": "https://gstandtv.github.io/GrandStand-0.5.52.apk",
-  "sha256": "8bb8f9fd3d63c09640322c2faf5a2687b37a0bb8b346c7cc292dcb548ca8d1dc",
+  "versionCode": 60,
+  "versionName": "0.5.53",
+  "apk": "https://gstandtv.github.io/GrandStand-0.5.53.apk",
+  "sha256": "880cf16edd14e01fe1dbb05620d5ef473a895936a8a04ef356f4fb66c685fa0e",
   "size": 45174856,
-  "notes": "New devices are now told to message their ID to @GrandStandApp on Telegram to get approved."
+  "notes": "Stalling streams now fetch from a backup server, links that keep failing or break the picture are skipped and hidden for 6 hours, and game links stay up when a game runs long"
 }
