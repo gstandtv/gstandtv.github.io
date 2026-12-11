@@ -1,8 +1,8 @@
 {
-  "versionCode": 61,
-  "versionName": "0.5.54",
-  "apk": "https://gstandtv.github.io/GrandStand-0.5.54.apk",
-  "sha256": "04bed7fe33dec8b280756a8952fd491d9c32fc0892c2d85176ca47093375bb77",
-  "size": 45174856,
-  "notes": "Smoother Twitch: no more judder, freezes or pixelating on channels with a stream delay, and Twitch video downloads faster"
+  "versionCode": 62,
+  "versionName": "0.5.55",
+  "apk": "https://gstandtv.github.io/GrandStand-0.5.55.apk",
+  "sha256": "b9d727fc93b632f515dd70a5cb7517aded6f681803324f53adbfc0ed6e944084",
+  "size": 46430335,
+  "notes": "Fury v Joshua: the free prelims on YouTube with commentary, and fight streams with no sound now play instead of failing. One tile per boxing night. Over 1,400 Live TV channels with backup copies (Pluto TV and more), and Live TV opens on All. Sites your internet provider blocks now get through."
 }
