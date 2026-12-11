@@ -2,6 +2,9 @@
   "version": 1,
   "moves": {},
   "off": [],
-  "updated": "2026-11-14T21:56:04Z",
-  "reports": "gs-r-bv9usd40g7tsmc"
+  "updated": "2026-12-11T19:53:06Z",
+  "reports": "gs-r-bv9usd40g7tsmc",
+  "hide": [
+    "VIPROW:NETFLIX@fury joshua"
+  ]
 }
