@@ -2,17 +2,11 @@
   "version": 1,
   "moves": {},
   "off": [],
-  "updated": "2026-12-11T20:38:59Z",
+  "updated": "2026-12-11T23:47:04Z",
   "reports": "gs-r-bv9usd40g7tsmc",
   "hide": [
     "IPTV:Space Live powered by sen",
     "VIPROW:NETFLIX@fury joshua"
   ],
-  "links": [
-    {
-      "game": "fury joshua",
-      "name": "YouTube \u00b7 Ring Magazine (free prelims, with sound)",
-      "url": "https://www.youtube.com/watch?v=vs1qYiOaZN4"
-    }
-  ]
+  "links": []
 }
