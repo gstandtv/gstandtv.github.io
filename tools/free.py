@@ -7,7 +7,9 @@ The free channels for the apps' Live TV (free.json), rebuilt on GitHub every few
   iptv    English channels from iptv-org's public list that GrandStand didn't have (Sky News Extra, ABC News Live, CityNews,
           TalkTV...), the ones in tools/free_picks.json.
   copies  Copies of channels GrandStand does have (ESPN, History, SYFY...), each checked by eye against our guide, for
-          the apps to try when their own links fail (free_picks.json says which channel each one backs up).
+          the apps to try when their own links fail (free_picks.json says which channel each one backs up). One whose
+          channel an app doesn't list is listed as a channel itself (named as in the guide, so it gets its programmes)
+          when it has a category.
 
 iptv-org's addresses change as streams move, so the picks are channel ids and each run looks up today's addresses.
 The apps read this one small file instead of the 3.5 MB Pluto list and the 4 MB iptv-org list on a 1 GB stick. Nothing
@@ -106,7 +108,11 @@ def main(path):
         if not s:
             gone.append(p["id"])
             continue
-        copies.append({"id": p["id"], "for": p["for"], "s": s})
+        c = {"id": p["id"], "for": p["for"], "s": s}
+        # Listed as a channel by the apps when they don't have the one it backs up (none for religious/shopping ones)
+        if p.get("g"):
+            c["g"] = p["g"]
+        copies.append(c)
     data = {"pluto": pluto(), "iptv": iptv, "copies": copies}
     old = {}
     try:

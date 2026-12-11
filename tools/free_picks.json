@@ -1,5 +1,5 @@
 {
- "_about": "GrandStand's picks from iptv-org (tools/free.py turns them into free.json). Chosen 11 Dec 2026 from a test from Australia: 'iptv' = English channels GrandStand didn't have; 'copies' = copies of channels it does have, each checked by eye against the guide (same channel, same feed and time zone, showing what the guide says). Rejected that day: CNN (US) showed CNN International, Discovery Turbo showed ESPNews, NHL Network is the NHL's FAST channel, West-coast feeds, local stations, other countries' versions, and 15 that wouldn't decode.",
+ "_about": "GrandStand's picks from iptv-org (tools/free.py turns them into free.json). Chosen 11 Dec 2026 from a test from Australia: 'iptv' = English channels GrandStand didn't have; 'copies' = copies of channels it does have, each checked by eye against the guide (same channel, same feed and time zone, showing what the guide says). Rejected that day: CNN (US) showed CNN International, Discovery Turbo showed ESPNews, NHL Network is the NHL's FAST channel, West-coast feeds, local stations, other countries' versions, and 15 that wouldn't decode. A copy whose channel GrandStand doesn't list is listed as a channel itself when it has a category ('g'; religious and shopping ones have none).",
  "verified": "2026-12-11",
  "iptv": [
   {
@@ -759,7 +759,8 @@
      "ACC Digital Network",
      "US"
     ]
-   ]
+   ],
+   "g": "SPORT"
   },
   {
    "id": "AceTV.us",
@@ -769,7 +770,8 @@
      "ACE TV",
      "US"
     ]
-   ]
+   ],
+   "g": "ENTERTAINMENT"
   },
   {
    "id": "AkaalChannel.uk",
@@ -789,7 +791,8 @@
      "American Heroes Channel HD",
      "US"
     ]
-   ]
+   ],
+   "g": "DOCUMENTARY"
   },
   {
    "id": "AMGTV.us",
@@ -799,7 +802,8 @@
      "AMG TV",
      "US"
     ]
-   ]
+   ],
+   "g": "KIDS"
   },
   {
    "id": "AnimalPlanet.us",
@@ -809,7 +813,8 @@
      "Animal Planet HD",
      "US"
     ]
-   ]
+   ],
+   "g": "DOCUMENTARY"
   },
   {
    "id": "AWEPlus.us",
@@ -819,7 +824,8 @@
      "AWE Plus",
      "US"
     ]
-   ]
+   ],
+   "g": "GENERAL"
   },
   {
    "id": "BabyFirst.us",
@@ -829,7 +835,8 @@
      "BabyFirst TV",
      "US"
     ]
-   ]
+   ],
+   "g": "KIDS"
   },
   {
    "id": "BBCNews.uk",
@@ -839,7 +846,8 @@
      "BBC News (North America) HD",
      "US"
     ]
-   ]
+   ],
+   "g": "NEWS"
   },
   {
    "id": "BigTenNetwork.us",
@@ -849,7 +857,8 @@
      "Big Ten Network HD",
      "US"
     ]
-   ]
+   ],
+   "g": "ENTERTAINMENT"
   },
   {
    "id": "Binge.us",
@@ -859,7 +868,8 @@
      "BINGE-TV",
      "US"
     ]
-   ]
+   ],
+   "g": "GENERAL"
   },
   {
    "id": "BizTV.us",
@@ -869,7 +879,8 @@
      "Biz TV",
      "US"
     ]
-   ]
+   ],
+   "g": "LIFESTYLE"
   },
   {
    "id": "BloombergTV.us",
@@ -879,7 +890,8 @@
      "Bloomberg HD",
      "US"
     ]
-   ]
+   ],
+   "g": "NEWS"
   },
   {
    "id": "Boomerang.us",
@@ -889,7 +901,8 @@
      "Boomerang",
      "US"
     ]
-   ]
+   ],
+   "g": "KIDS"
   },
   {
    "id": "Bounce.us",
@@ -899,7 +912,8 @@
      "Bounce TV",
      "US"
     ]
-   ]
+   ],
+   "g": "ENTERTAINMENT"
   },
   {
    "id": "Bravo.us",
@@ -909,7 +923,8 @@
      "Bravo HD",
      "US"
     ]
-   ]
+   ],
+   "g": "ENTERTAINMENT"
   },
   {
    "id": "CarsTV.us",
@@ -919,7 +934,8 @@
      "Cars TV HD",
      "US"
     ]
-   ]
+   ],
+   "g": "SPORT"
   },
   {
    "id": "Charge.us",
@@ -929,7 +945,8 @@
      "CHARGE!",
      "US"
     ]
-   ]
+   ],
+   "g": "MOVIES"
   },
   {
    "id": "CinemaxClassics.us",
@@ -939,7 +956,8 @@
      "Cinemax Classics",
      "US"
     ]
-   ]
+   ],
+   "g": "MOVIES"
   },
   {
    "id": "CinemaxHits.us",
@@ -949,7 +967,8 @@
      "Cinemax Hits",
      "US"
     ]
-   ]
+   ],
+   "g": "MOVIES"
   },
   {
    "id": "CMT.us",
@@ -959,7 +978,8 @@
      "CMT HD",
      "US"
     ]
-   ]
+   ],
+   "g": "MUSIC"
   },
   {
    "id": "CNNInternational.us",
@@ -969,7 +989,8 @@
      "CNN International",
      "US"
     ]
-   ]
+   ],
+   "g": "NEWS"
   },
   {
    "id": "ComedyCentral.us",
@@ -979,7 +1000,8 @@
      "Comedy Central HD",
      "US"
     ]
-   ]
+   ],
+   "g": "ENTERTAINMENT"
   },
   {
    "id": "ComedyTV.us",
@@ -989,7 +1011,8 @@
      "Comedy.TV HD",
      "US"
     ]
-   ]
+   ],
+   "g": "ENTERTAINMENT"
   },
   {
    "id": "Comet.us",
@@ -999,7 +1022,8 @@
      "Comet",
      "US"
     ]
-   ]
+   ],
+   "g": "ENTERTAINMENT"
   },
   {
    "id": "CookingChannel.us",
@@ -1009,7 +1033,8 @@
      "Cooking Channel HD",
      "US"
     ]
-   ]
+   ],
+   "g": "LIFESTYLE"
   },
   {
    "id": "Create.us",
@@ -1019,7 +1044,8 @@
      "Create",
      "US"
     ]
-   ]
+   ],
+   "g": "ENTERTAINMENT"
   },
   {
    "id": "DestinationAmerica.us",
@@ -1029,7 +1055,8 @@
      "Destination America HD",
      "US"
     ]
-   ]
+   ],
+   "g": "LIFESTYLE"
   },
   {
    "id": "DiscoveryChannel.us",
@@ -1043,7 +1070,8 @@
      "The Discovery Channel HD (Pacific)",
      "US"
     ]
-   ]
+   ],
+   "g": "ENTERTAINMENT"
   },
   {
    "id": "DisneyChannel.us",
@@ -1053,7 +1081,8 @@
      "Disney Channel HD",
      "US"
     ]
-   ]
+   ],
+   "g": "KIDS"
   },
   {
    "id": "DraftKingsNetwork.us",
@@ -1063,7 +1092,8 @@
      "DraftKings Network",
      "US"
     ]
-   ]
+   ],
+   "g": "SPORT"
   },
   {
    "id": "ESPN2.us",
@@ -1073,7 +1103,8 @@
      "ESPN2 HD",
      "US"
     ]
-   ]
+   ],
+   "g": "SPORT"
   },
   {
    "id": "ESPN8TheOcho.us",
@@ -1083,7 +1114,8 @@
      "ESPN8 The Ocho",
      "US"
     ]
-   ]
+   ],
+   "g": "SPORT"
   },
   {
    "id": "ESPN.us",
@@ -1093,7 +1125,8 @@
      "ESPN HD",
      "US"
     ]
-   ]
+   ],
+   "g": "SPORT"
   },
   {
    "id": "ESPNU.us",
@@ -1103,7 +1136,8 @@
      "ESPNU HD",
      "US"
     ]
-   ]
+   ],
+   "g": "SPORT"
   },
   {
    "id": "FaithWorldTV.uk",
@@ -1123,7 +1157,8 @@
      "Food Network HD",
      "US"
     ]
-   ]
+   ],
+   "g": "LIFESTYLE"
   },
   {
    "id": "FoxSportsNews.au",
@@ -1133,7 +1168,8 @@
      "Fox Sports News",
      "AU"
     ]
-   ]
+   ],
+   "g": "NEWS"
   },
   {
    "id": "FreeSpeechTV.us",
@@ -1143,7 +1179,8 @@
      "Free Speech TV",
      "US"
     ]
-   ]
+   ],
+   "g": "NEWS"
   },
   {
    "id": "FunRoads.us",
@@ -1153,7 +1190,8 @@
      "Fun Roads",
      "US"
     ]
-   ]
+   ],
+   "g": "SPORT"
   },
   {
    "id": "Fuse.us",
@@ -1163,7 +1201,8 @@
      "Fuse HD",
      "US"
     ]
-   ]
+   ],
+   "g": "ENTERTAINMENT"
   },
   {
    "id": "GameShowNetwork.us",
@@ -1173,7 +1212,8 @@
      "Game Show Network HD",
      "US"
     ]
-   ]
+   ],
+   "g": "ENTERTAINMENT"
   },
   {
    "id": "GreatEntertainmentTelevision.us",
@@ -1183,7 +1223,8 @@
      "Great Entertainment Television",
      "US"
     ]
-   ]
+   ],
+   "g": "ENTERTAINMENT"
   },
   {
    "id": "HallmarkMystery.us",
@@ -1193,7 +1234,8 @@
      "Hallmark Mystery HD",
      "US"
     ]
-   ]
+   ],
+   "g": "MOVIES"
   },
   {
    "id": "HBCUGOSports.us",
@@ -1203,7 +1245,8 @@
      "HBCUGO SPORTS",
      "US"
     ]
-   ]
+   ],
+   "g": "SPORT"
   },
   {
    "id": "History.us",
@@ -1213,7 +1256,8 @@
      "History HD",
      "US"
     ]
-   ]
+   ],
+   "g": "DOCUMENTARY"
   },
   {
    "id": "HLN.us",
@@ -1223,7 +1267,8 @@
      "HLN HD",
      "US"
     ]
-   ]
+   ],
+   "g": "NEWS"
   },
   {
    "id": "HSN2.us",
@@ -1243,7 +1288,8 @@
      "IFC HD",
      "US"
     ]
-   ]
+   ],
+   "g": "MOVIES"
   },
   {
    "id": "ImpactNetwork.us",
@@ -1253,7 +1299,8 @@
      "Impact Network",
      "US"
     ]
-   ]
+   ],
+   "g": "ENTERTAINMENT"
   },
   {
    "id": "INSP.us",
@@ -1263,7 +1310,8 @@
      "INSP HD",
      "US"
     ]
-   ]
+   ],
+   "g": "ENTERTAINMENT"
   },
   {
    "id": "InvestigationDiscovery.us",
@@ -1273,7 +1321,8 @@
      "Investigation Discovery HD",
      "US"
     ]
-   ]
+   ],
+   "g": "DOCUMENTARY"
   },
   {
    "id": "IONMystery.us",
@@ -1283,7 +1332,8 @@
      "ION Mystery",
      "US"
     ]
-   ]
+   ],
+   "g": "ENTERTAINMENT"
   },
   {
    "id": "JBS.us",
@@ -1303,7 +1353,8 @@
      "Justice Central HD",
      "US"
     ]
-   ]
+   ],
+   "g": "ENTERTAINMENT"
   },
   {
    "id": "MBCAmerica.us",
@@ -1323,7 +1374,8 @@
      "MeTV Toons",
      "US"
     ]
-   ]
+   ],
+   "g": "KIDS"
   },
   {
    "id": "Movies.us",
@@ -1333,7 +1385,8 @@
      "Movies!",
      "US"
     ]
-   ]
+   ],
+   "g": "MOVIES"
   },
   {
    "id": "MTVLive.us",
@@ -1343,7 +1396,8 @@
      "MTVLIVE",
      "US"
     ]
-   ]
+   ],
+   "g": "MUSIC"
   },
   {
    "id": "MUTV.uk",
@@ -1353,7 +1407,8 @@
      "MUTV HD",
      "UK"
     ]
-   ]
+   ],
+   "g": "SPORT"
   },
   {
    "id": "NationalGeographic.us",
@@ -1363,7 +1418,8 @@
      "National Geographic HD",
      "US"
     ]
-   ]
+   ],
+   "g": "DOCUMENTARY"
   },
   {
    "id": "NBATV.us",
@@ -1373,7 +1429,8 @@
      "NBA TV HD",
      "US"
     ]
-   ]
+   ],
+   "g": "SPORT"
   },
   {
    "id": "NBCComedyVault.us",
@@ -1383,7 +1440,8 @@
      "NBC Comedy Vault",
      "US"
     ]
-   ]
+   ],
+   "g": "ENTERTAINMENT"
   },
   {
    "id": "NewsmaxTV.us",
@@ -1393,7 +1451,8 @@
      "Newsmax TV HD",
      "US"
     ]
-   ]
+   ],
+   "g": "NEWS"
   },
   {
    "id": "NickJr.us",
@@ -1403,7 +1462,8 @@
      "Nick Jr HD",
      "US"
     ]
-   ]
+   ],
+   "g": "KIDS"
   },
   {
    "id": "NoorTV.uk",
@@ -1423,7 +1483,8 @@
      "One America News Network HD",
      "US"
     ]
-   ]
+   ],
+   "g": "NEWS"
   },
   {
    "id": "OutdoorChannel.us",
@@ -1433,7 +1494,8 @@
      "Outdoor Channel HD",
      "US"
     ]
-   ]
+   ],
+   "g": "SPORT"
   },
   {
    "id": "ParamountNetwork.us",
@@ -1443,7 +1505,8 @@
      "Paramount Network HD",
      "US"
     ]
-   ]
+   ],
+   "g": "MOVIES"
   },
   {
    "id": "PBSAmerica.uk",
@@ -1453,7 +1516,8 @@
      "PBS America",
      "UK"
     ]
-   ]
+   ],
+   "g": "ENTERTAINMENT"
   },
   {
    "id": "PBSKids.us",
@@ -1463,7 +1527,8 @@
      "PBS KIDS HD",
      "US"
     ]
-   ]
+   ],
+   "g": "KIDS"
   },
   {
    "id": "PetsTV.us",
@@ -1473,7 +1538,8 @@
      "Pets TV HD",
      "US"
     ]
-   ]
+   ],
+   "g": "ENTERTAINMENT"
   },
   {
    "id": "PositivTV.us",
@@ -1483,7 +1549,8 @@
      "Positiv TV",
      "US"
     ]
-   ]
+   ],
+   "g": "KIDS"
   },
   {
    "id": "PursuitChannel.us",
@@ -1493,7 +1560,8 @@
      "Pursuit Channel",
      "US"
     ]
-   ]
+   ],
+   "g": "ENTERTAINMENT"
   },
   {
    "id": "QVC2.us",
@@ -1553,7 +1621,8 @@
      "Recipe TV HD",
      "US"
     ]
-   ]
+   ],
+   "g": "LIFESTYLE"
   },
   {
    "id": "Revolt.us",
@@ -1563,7 +1632,8 @@
      "Revolt HD",
      "US"
     ]
-   ]
+   ],
+   "g": "ENTERTAINMENT"
   },
   {
    "id": "Roar.us",
@@ -1573,7 +1643,8 @@
      "ROAR TV",
      "US"
     ]
-   ]
+   ],
+   "g": "ENTERTAINMENT"
   },
   {
    "id": "SangatTV.uk",
@@ -1583,7 +1654,8 @@
      "Sangat",
      "UK"
     ]
-   ]
+   ],
+   "g": "ENTERTAINMENT"
   },
   {
    "id": "ScaresbyShudder.us",
@@ -1593,7 +1665,8 @@
      "Scares by Shudder",
      "US"
     ]
-   ]
+   ],
+   "g": "MOVIES"
   },
   {
    "id": "ScrippsNews.us",
@@ -1603,7 +1676,8 @@
      "Scripps News",
      "US"
     ]
-   ]
+   ],
+   "g": "NEWS"
   },
   {
    "id": "SECNetwork.us",
@@ -1613,7 +1687,8 @@
      "SEC Network HD",
      "US"
     ]
-   ]
+   ],
+   "g": "ENTERTAINMENT"
   },
   {
    "id": "ShowtimeFamilyZone.us",
@@ -1623,7 +1698,8 @@
      "Showtime Familyzone HD",
      "US"
     ]
-   ]
+   ],
+   "g": "KIDS"
   },
   {
    "id": "SkyNews.ie",
@@ -1637,7 +1713,8 @@
      "Sky News UK",
      "AU"
     ]
-   ]
+   ],
+   "g": "NEWS"
   },
   {
    "id": "SkyRacing1.au",
@@ -1647,7 +1724,8 @@
      "Sky Racing 1",
      "AU"
     ]
-   ]
+   ],
+   "g": "SPORT"
   },
   {
    "id": "SkyRacing2.au",
@@ -1657,7 +1735,8 @@
      "Sky Racing 2",
      "AU"
     ]
-   ]
+   ],
+   "g": "SPORT"
   },
   {
    "id": "StarzComedy.us",
@@ -1667,7 +1746,8 @@
      "Starz Comedy HD",
      "US"
     ]
-   ]
+   ],
+   "g": "ENTERTAINMENT"
   },
   {
    "id": "StoriesbyAMC.us",
@@ -1677,7 +1757,8 @@
      "Stories by AMC",
      "US"
     ]
-   ]
+   ],
+   "g": "ENTERTAINMENT"
   },
   {
    "id": "SYFY.us",
@@ -1687,7 +1768,8 @@
      "Syfy HD",
      "US"
     ]
-   ]
+   ],
+   "g": "MOVIES"
   },
   {
    "id": "talkSPORT.uk",
@@ -1697,7 +1779,8 @@
      "talkSPORT",
      "UK"
     ]
-   ]
+   ],
+   "g": "SPORT"
   },
   {
    "id": "TheArchive.us",
@@ -1707,7 +1790,8 @@
      "The Archive",
      "US"
     ]
-   ]
+   ],
+   "g": "MOVIES"
   },
   {
    "id": "TheFirstTV.us",
@@ -1717,7 +1801,8 @@
      "The First",
      "US"
     ]
-   ]
+   ],
+   "g": "NEWS"
   },
   {
    "id": "TheNest.us",
@@ -1727,7 +1812,8 @@
      "The Nest",
      "US"
     ]
-   ]
+   ],
+   "g": "DOCUMENTARY"
   },
   {
    "id": "TheWeatherChannel.us",
@@ -1737,7 +1823,8 @@
      "The Weather Channel HD",
      "US"
     ]
-   ]
+   ],
+   "g": "NEWS"
   },
   {
    "id": "TheWordNetwork.us",
@@ -1767,7 +1854,8 @@
      "TNT HD",
      "US"
     ]
-   ]
+   ],
+   "g": "GENERAL"
   },
   {
    "id": "VevoLatino.us",
@@ -1787,7 +1875,8 @@
      "VH1 HD",
      "US"
     ]
-   ]
+   ],
+   "g": "MUSIC"
   },
   {
    "id": "VICETV.us",
@@ -1797,7 +1886,8 @@
      "Vice HD",
      "US"
     ]
-   ]
+   ],
+   "g": "ENTERTAINMENT"
   },
   {
    "id": "WeTV.us",
@@ -1807,7 +1897,8 @@
      "WE tv HD",
      "US"
     ]
-   ]
+   ],
+   "g": "ENTERTAINMENT"
   },
   {
    "id": "WeatherNation.us",
@@ -1817,7 +1908,8 @@
      "Weather Nation TV HD",
      "US"
     ]
-   ]
+   ],
+   "g": "NEWS"
   },
   {
    "id": "YesNetwork.us",
@@ -1827,7 +1919,8 @@
      "Yes Network",
      "US"
     ]
-   ]
+   ],
+   "g": "ENTERTAINMENT"
   }
  ]
 }
