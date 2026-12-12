@@ -1,8 +1,8 @@
 {
-  "versionCode": 65,
-  "versionName": "0.5.58",
-  "apk": "https://gstandtv.github.io/GrandStand-0.5.58.apk",
-  "sha256": "c61b9650ef327b56af9f74e67ce53d8c5e6727eccfc5b7afa1c9c1d7c074f92c",
+  "versionCode": 66,
+  "versionName": "0.5.59",
+  "apk": "https://gstandtv.github.io/GrandStand-0.5.59.apk",
+  "sha256": "7ca0b57d23af814b5137212fde2c7308a5b7d7702d3c00de890ce396cf9dc749",
   "size": 46430335,
-  "notes": "Small fix to how GrandStand gets around sites blocked by internet providers."
+  "notes": "Big fight nights keep all their links until the fight is over, and the best working link goes first."
 }
