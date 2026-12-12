@@ -29,5 +29,5 @@ jobs:
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git -c user.name=gstandtv -c user.email=343703114+gstandtv@users.noreply.github.com commit -q -m "Free channels"
           # A release may have landed meanwhile
-          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 10; done
+          for i in 1 2 3; do git pull -q --rebase --autostash && git push -q && exit 0; sleep 10; done
           exit 1
