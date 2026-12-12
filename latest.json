@@ -1,8 +1,8 @@
 {
-  "versionCode": 63,
-  "versionName": "0.5.56",
-  "apk": "https://gstandtv.github.io/GrandStand-0.5.56.apk",
-  "sha256": "3d97f0b521eeea30ae4f27937119dc7dda9f4facdff7d6a2fab6966e1ece4e9a",
+  "versionCode": 64,
+  "versionName": "0.5.57",
+  "apk": "https://gstandtv.github.io/GrandStand-0.5.57.apk",
+  "sha256": "0ac8f6d40fb26b96957e1f4f5b1d38c4fbde475f7d0a940b571db16a7a0c61fa",
   "size": 46430335,
-  "notes": "College football (NCAA) is in Live Sport and Upcoming, with its US TV channels. The NFL tile is now American Football. Army v Navy is on Sunday at 7am."
+  "notes": "Live TV: press Left while watching a channel to see Recent, the channels you've watched in the last hour and a half. Fixed the Test cricket showing twice in Live Sport."
 }
