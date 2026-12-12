@@ -1,8 +1,8 @@
 {
-  "versionCode": 64,
-  "versionName": "0.5.57",
-  "apk": "https://gstandtv.github.io/GrandStand-0.5.57.apk",
-  "sha256": "0ac8f6d40fb26b96957e1f4f5b1d38c4fbde475f7d0a940b571db16a7a0c61fa",
+  "versionCode": 65,
+  "versionName": "0.5.58",
+  "apk": "https://gstandtv.github.io/GrandStand-0.5.58.apk",
+  "sha256": "c61b9650ef327b56af9f74e67ce53d8c5e6727eccfc5b7afa1c9c1d7c074f92c",
   "size": 46430335,
-  "notes": "Live TV: press Left while watching a channel to see Recent, the channels you've watched in the last hour and a half. Fixed the Test cricket showing twice in Live Sport."
+  "notes": "Small fix to how GrandStand gets around sites blocked by internet providers."
 }
