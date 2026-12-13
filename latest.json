@@ -1,8 +1,8 @@
 {
-  "versionCode": 67,
-  "versionName": "0.5.60",
-  "apk": "https://gstandtv.github.io/GrandStand-0.5.60.apk",
-  "sha256": "3bfed9785b331377d731323f96a074d02ea9a12573209b6fedf40854094c000e",
-  "size": 46463107,
-  "notes": "New Refresh links button on Live Sport and on each game. Adding a second stream no longer interrupts the first one, and live games are sorted by sport. UFC and boxing now leave Live Sport about an hour after the last fight finishes."
+  "versionCode": 68,
+  "versionName": "0.5.61",
+  "apk": "https://gstandtv.github.io/GrandStand-0.5.61.apk",
+  "sha256": "712d46699a597e0b73e14806e0f1bb21b9217643b8d83d9d8e76a7b89f3e2ad8",
+  "size": 50316748,
+  "notes": "Turn your phone sideways and the video fills the screen. Buttons respond faster when you open a game. Fixed skips and repeats on some live streams. Channel 10 comes first on the UFC prelims. From now on, most link fixes reach you without an update."
 }
