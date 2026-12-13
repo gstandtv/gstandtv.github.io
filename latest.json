@@ -1,8 +1,8 @@
 {
-  "versionCode": 66,
-  "versionName": "0.5.59",
-  "apk": "https://gstandtv.github.io/GrandStand-0.5.59.apk",
-  "sha256": "7ca0b57d23af814b5137212fde2c7308a5b7d7702d3c00de890ce396cf9dc749",
-  "size": 46430335,
-  "notes": "Big fight nights keep all their links until the fight is over, and the best working link goes first."
+  "versionCode": 67,
+  "versionName": "0.5.60",
+  "apk": "https://gstandtv.github.io/GrandStand-0.5.60.apk",
+  "sha256": "3bfed9785b331377d731323f96a074d02ea9a12573209b6fedf40854094c000e",
+  "size": 46463107,
+  "notes": "New Refresh links button on Live Sport and on each game. Adding a second stream no longer interrupts the first one, and live games are sorted by sport. UFC and boxing now leave Live Sport about an hour after the last fight finishes."
 }
