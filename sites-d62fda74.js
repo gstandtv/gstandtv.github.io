@@ -1,0 +1,644 @@
+// The site readers sent out to the apps (app/src/main/java/tv/grandstand/app/sources/SiteScript.kt runs this; tools/push.py
+// sends it). Each site can have:
+//   schedule(now)  its games: {id, sport, home, away, competition, start, end (seconds since 1970), refs: [{source, url}]}
+//   links(url)     a game page's links: {name, quality, url}
+//   resolve(url)   where a link's video is: {url, headers}
+// A site, or any of the three, left out of here is read by the app's built-in reader, which also takes over when one of
+// these throws or finds nothing. app.fail('why') is a plain no: the page is as expected and it isn't on.
+// app.* is all there is to work with (ScriptRun's HELPERS); pages are numbers. Patterns given to app.* run in the app as
+// Java's regular expressions: flags i and s only, and { } need a backslash outside [ ]. app.scan leaves out the whole match
+// (m[0]) unless asked for it, and a page's text should stay out there: the engine has 12 MB for everything.
+
+const VS = /\s+vs?\.?\s+/i;
+const unique = (list, by) => { const seen = new Set(); return list.filter(x => { const k = by ? by(x) : x; return !seen.has(k) && seen.add(k); }); };
+const capital = w => w.charAt(0).toUpperCase() + w.slice(1);
+const spaced = slug => slug.split('-').map(capital).join(' ');
+const query = o => Object.keys(o).map(k => k + '=' + encodeURIComponent(o[k])).join('&');
+const HOUR = 3600;
+
+sites.BUFFSTREAMS = (() => {
+  const BASE = 'https://mybuffstreams.plus';
+  const EMBED = 'https://gooz.aapmains.net/new-stream-embed/';
+  const NOT_A_FIGHT = /weigh[- ]?ins?|press conference|preview|media day|face[- ]?offs?|countdown/i;
+  return {
+    schedule(now) {
+      const lists = [['/mmastreams2', 'MMA'], ['/boxingstreams2', 'BOXING']];
+      const found = lists.map(() => []);
+      app.each(lists.map(l => BASE + l[0]), '', (p, i) => {
+        // href=".../title-game/ufc/ufc-333-…"> <div> UFC 333: Volkanovski vs. Evloev - 10:00 AM ET </div>
+        for (const m of app.scan(p, /href="(https?:\/\/[^"]+\/title-game\/([^\/"]+)\/[^"]+)"[^>]*>\s*<div>\s*([^<]+?)\s*<\/div>/)) {
+          const title = app.clean(app.unescape(m[3]).replace(/\s*-\s*\d{1,2}:\d{2}\s*[AP]M(\s+[A-Z]{2,4})?$/i, ''));
+          if (title && !NOT_A_FIGHT.test(title)) found[i].push({ url: m[1], category: m[2], title, sport: lists[i][1] });
+        }
+      });
+      const items = unique([].concat(...found), i => i.url);
+      // The listing only gives a US clock time; the event page has the exact start
+      const times = {};
+      app.each(items.map(i => i.url), BASE + '/', (p, i) => { times[i] = app.find(p, /countDownDate\s*=\s*(\d{9,11})/); });
+      return items.map((it, i) => {
+        const t = times[i];
+        if (!t) return null;
+        // "UFC 333: Volkanovski vs. Evloev", "Canelo Alvarez vs Christian Mbilli", "Cage Warriors 200: Dublin"
+        const colon = it.title.indexOf(': ');
+        const event = colon > 0 ? it.title.slice(0, colon).trim() : null;
+        const rest = colon > 0 ? it.title.slice(colon + 2).trim() : it.title;
+        const vs = rest.split(VS);
+        const fighters = vs.length === 2 && vs.every(v => v.trim());
+        const start = Number(t[1]);
+        const hours = it.category === 'ufc' || it.sport === 'BOXING' ? 9 : 6;
+        return {
+          id: 'buffstreams:' + it.url.split('/title-game/')[1], sport: it.sport,
+          home: fighters ? vs[0].trim() : it.title, away: fighters ? vs[1].trim() : null,
+          competition: (fighters && event) || (it.sport === 'MMA' ? 'MMA' : 'Boxing'),
+          start, end: start + hours * 3600, refs: [{ source: 'BUFFSTREAMS', url: it.url }],
+        };
+      }).filter(Boolean);
+    },
+
+    links(url) {
+      const p = app.fetch(url, BASE + '/');
+      const embed = (app.find(p, /src="(https?:\/\/[^"]+\/new-stream-embed\/)\d+/) || [])[1] || EMBED;
+      let ids = [...new Set(app.scan(p, /changeStream\((\d+)\)">\s*([^<]*?)\s*</).map(m => m[1]))];
+      // With only one server there are no server buttons, just the player itself
+      if (!ids.length) ids = app.scan(p, /src="https?:\/\/[^"]+\/new-stream-embed\/(\d+)/).slice(0, 1).map(m => m[1]);
+      return ids.map((id, i) => ({ name: 'BuffStreams ' + (i + 1), quality: 'HD', url: embed + id }));
+    },
+
+    // The player page names its playlist in base64 (window.atob('…')); older ones in plain text
+    resolve(url) {
+      const p = app.fetch(url, BASE + '/');
+      const coded = app.find(p, /atob\('([A-Za-z0-9+\/=]+)'\)/);
+      let video = coded && app.base64(coded[1]);
+      if (!video || !video.startsWith('http')) video = (app.find(p, /https?:\/\/[^"'\s]+\.m3u8[^"'\s]*/) || [])[0];
+      if (!video) return null;
+      const origin = app.origin(url);
+      return { url: video, headers: { Referer: origin + '/', Origin: origin, Accept: '*/*' } };
+    },
+  };
+})();
+
+// ---- the box network: rugbybox.me, mmabox.me, cricwatch.io and the sister sites, one template and one player between them ----
+
+const LANGUAGES = {
+  uk: '', gb: '', england: '', 'united-kingdom': '', usa: '', us: '', 'united-states': '', australia: '', canada: '', ireland: '',
+  spain: 'Spanish', mexico: 'Spanish', argentina: 'Spanish', portugal: 'Portuguese', brazil: 'Portuguese', germany: 'German',
+  italy: 'Italian', france: 'French', japan: 'Japanese',
+};
+
+// A site's listing pages read into entries {page, href, category, title, start}, then [game] makes a game of each (or null)
+function boxSchedule(sitesToRead, now) {
+  const lists = [];
+  for (const s of sitesToRead) for (const path of s.pages) lists.push({ s, path, entries: [] });
+  app.each(lists.map(l => l.s.base + l.path), '', (p, n) => {
+    const l = lists[n];
+    if (l.s.onPage) l.s.onPage(l.path, p);
+    const read = re => app.scan(p, re);
+    // On the newer sites the first pattern catches only a stray link or two (and runs on across several items), so whichever
+    // reads more wins; on a tie the newer one, as the first can run from a link with no time into the next item
+    const classic = read(/<a href="(\/[^"]+-stream)"[^>]*>.*?<h2[^>]*>(.*?)<\/h2>.*?<time content="([^"]+)"/s);
+    const any = read(/<a href="(\/[^"]+)" onclick="event\.stopPropagation\(\)">(?:(?!<\/a>).)*?<h2[^>]*>((?:(?!<\/h2>).)*)<\/h2>(?:(?!<a href=).)*?<time content="([^"]+)"/s);
+    l.entries = (any.length && any.length >= classic.length ? any : classic).map(m => {
+      const at = /(Z|[+-]\d\d:?\d\d)$/i.test(m[3]) ? Date.parse(m[3]) / 1000 : NaN;
+      const title = app.clean(app.unescape(m[2].replace(/<[^>]+>/g, '')));
+      if (!at || !title) return null;
+      let start = at;
+      // rugbybox keeps an old date with the right kick-off time: rolled on to its next occurrence
+      const floor = now - 6 * HOUR;
+      if (l.s.staleDates && start < floor) start += (Math.floor((floor - start) / 86400) + 1) * 86400;
+      return { s: l.s, page: l.path, href: m[1], category: m[1].replace(/^\/+|\/+$/g, '').split('/')[0], title, start };
+    }).filter(Boolean);
+  });
+  const all = [];
+  for (const l of lists) all.push(...l.entries);
+  return unique(all, e => e.s.base + e.href + ' ' + e.start).map(e => e.s.game(e)).filter(Boolean);
+}
+
+// A match page's streams: English HD first, then English SD, then other languages. Each button is a page with one player
+function boxLinks(site, url, extra) {
+  const p = app.fetch(url, site.base + '/');
+  const at = app.where(p);
+  const link = (name, hd, u) => ({ name, quality: hd ? 'HD' : '', url: u });
+  const own = app.find(p, BOX_PLAYER) ? [link(site.name, true, url)] : [];
+  const button = (path, inner, n) => {
+    const flag = (inner.match(/flag-([a-z-]+)/) || [])[1];
+    const lang = flag === undefined ? '' : flag in LANGUAGES ? LANGUAGES[flag] : spaced(flag);
+    return { ...link(site.name + ' ' + n + (lang ? ' (' + lang + ')' : ''), />\s*HD\s*</.test(inner), app.resolve(url, path)), foreign: !!lang };
+  };
+  let buttons = app.scan(p, /<button[^>]*data-openuri="(\/[^"]+\/(?:stream|link)-(\d+))"[^>]*>(.*?)<\/button>/s).map(m => button(m[1], m[3], m[2]));
+  // The newer sister sites number theirs in other places in the path ("|BTN_URL|" is an ad slot)
+  if (!buttons.length) buttons = app.scan(p, /<button[^>]*data-openuri="(\/[^"|]+)"[^>]*>(.*?)<\/button>/s)
+    .map((m, i) => button(m[1], m[2], (m[2].match(/Link\s*(\d+)/) || [])[1] || i + 1));
+  buttons = unique(buttons, b => b.url);
+  if (!own.length && !buttons.length) {
+    // The page as it should be, with nothing on it yet
+    if (app.has(p, 'siteConfig')) app.fail('no links yet');
+    return [];
+  }
+  const hdFirst = l => [...l.filter(b => b.quality), ...l.filter(b => !b.quality)];
+  return unique([...own, ...hdFirst(buttons.filter(b => !b.foreign)), ...(extra || []), ...hdFirst(buttons.filter(b => b.foreign))], b => b.url)
+    .slice(0, 10).map(({ foreign, ...l }) => l);
+}
+
+// The player: embed.min.js, embedv2.min.js (23 Nov 2026), embedv4 (27 Nov 2026)
+const BOX_PLAYER = /<script[^>]*embed(?:v\d+)?\.min\.js[^>]*>/;
+
+function boxVideo(url) {
+  // The sites move domains and redirect; the player only answers pages on the one the site is on now
+  let page = app.fetch(url, app.origin(url) + '/');
+  const origin = app.origin(app.where(page));
+  let tag = app.find(page, BOX_PLAYER);
+  if (!tag && !/\/(?:stream|link)-\d+\/?$/.test(url)) {
+    const subs = unique(app.scan(page, /data-openuri="(\/[^"]+\/(?:stream|link)-\d+)"|href=["'](\/[^"']+\/(?:stream|link)-\d+)["']/).map(m => m[1] || m[2]));
+    for (const s of subs) {
+      let p;
+      try { p = app.fetch(origin + s, app.where(page)); } catch (e) { continue; }
+      tag = app.find(p, BOX_PLAYER);
+      if (tag) { page = p; break; }
+    }
+  }
+  if (!tag) app.fail('Stream not live yet');
+  const pageUrl = app.where(page);
+
+  const data = {};
+  for (const m of tag[0].matchAll(/data-([a-z-]+)="([^"]*)"/g)) data[m[1]] = m[2];
+  const cfg = app.json(page, /siteConfig\s*=\s*/);
+  if (!cfg) throw new Error('player config missing');
+  if (!data.pldm) throw new Error('player host missing');
+  const gc = data.gc || 'sports';
+  const said = k => cfg[k] === undefined || cfg[k] === null ? '' : String(cfg[k]);
+  const values = { pid: data.pid || '', vimg: data.play || '', player: data.player || 'jw', csrf: said('csrf'), csrf_ip: said('csrf_ip'), expires: said('sec_expires'), sec_hash: said('sec_hash') };
+  const version = Number((tag[0].match(/embedv(\d+)/) || [0, 1])[1]);
+  // The player host, then the backups the site lists
+  const hosts = unique([data.pldm, ...(data['fallback-domains'] || '').split(',')].map(h => h.trim()).filter(Boolean));
+  let playerUrl, player, failure;
+  for (const host of hosts) {
+    try {
+      if (version >= 3) {
+        playerUrl = 'https://' + host + '/vimpl/' + gc;
+        player = app.open({ url: playerUrl, referer: pageUrl, headers: { Origin: origin }, form: { payload: app.encode64(JSON.stringify(values)) } });
+      } else {
+        const { vimg, pid, ...rest } = values;
+        playerUrl = 'https://' + host + '/' + (version === 2 ? 'vimpl' : 'sd0embed') + '/' + gc + '?' + query({ pid, [version === 2 ? 'vimg' : 'v']: vimg, ...rest });
+        player = app.fetch(playerUrl, pageUrl);
+      }
+      failure = null;
+      break;
+    } catch (e) { failure = e; }
+  }
+  if (failure) throw failure;
+  if (app.find(player, /<title>[^<]*offline/i)) app.fail('Stream offline');
+
+  const a = boxAuth(player, playerUrl);
+  const playerOrigin = app.origin(playerUrl);
+  const server = a.server.replace(/\/+$/, '');
+  const token = JSON.parse(app.text(app.open({
+    url: server + (server.includes('?') ? '&' : '?') + query({ scode: a.scode, stream: a.stream, expires: a.expires, u_id: a.device, session_id: a.session, host_id: a.host }),
+    referer: playerUrl, headers: { Accept: 'application/json', 'X-CSRF-Auth': a.csrf, Origin: playerOrigin },
+  })));
+  if (!token.device_id) throw new Error('token refused');
+  const [base, q] = a.source.split('?');
+  const video = base + '?' + [...(q || '').split('&').filter(x => x && x.split('=')[0] !== 'u_id'), 'u_id=' + encodeURIComponent(token.device_id)].join('&');
+  return { url: video, headers: { Referer: playerUrl, Origin: playerOrigin, Accept: '*/*' } };
+}
+
+// What the token server needs, out of the player page: one object of named fields, of two kinds so far
+function boxAuth(player, playerUrl) {
+  const whole = s => (/^(https?:)?\//.test(s) ? s : app.base64(s));
+  const sec = app.json(player, /SecKeyPlayerConfig\["[^"]*"\]\s*=\s*/);
+  if (sec) {
+    const need = k => { const v = sec[k]; if (v === undefined || v === null || v === '') throw new Error('player changed (' + k + ')'); return String(v); };
+    return {
+      source: app.resolve(playerUrl, whole(need('urlSource'))), server: whole(need('secTokenUrl')), csrf: app.base64(need('csrf_token')), scode: need('sCode'),
+      stream: need('strUnqId'), expires: need('expireTs'), device: need('device_id'), session: need('session_id'), host: sec.edgeHostId || 's-c1',
+    };
+  }
+  const js = app.parts(player, /<script[^>]*>(.*?)<\/script>/s, 'scode')[0];
+  if (js === undefined) {
+    // A copy-protected service's encrypted feed, not a restream: the app doesn't play those
+    if ((app.has(player, 'PLAYER_CONFIG') && app.has(player, 'keySystem')) || (app.has(player, 'STUDY_CONFIG') && app.has(player, '"drm"'))) app.fail('encrypted stream (not supported)');
+    throw new Error('player changed (script)');
+  }
+  if (!app.find(js, /[{,]mediaSource:/)) throw new Error('an older player'); // the app's own reader knows those
+  const field = k => { const m = app.find(js, '[{,]' + k + ':(?:"((?:[^"\\\\]|\\\\.)*)"|(\\d+))'); return m && (m[1] || m[2]).replace(/\\\//g, '/'); };
+  const need = k => { const v = field(k); if (!v) throw new Error('player changed (' + k + ')'); return v; };
+  const decoded = (k, how) => (field(how) === 'plain' ? need(k) : app.base64(need(k)));
+  const raw = (app.find(js, /[{,]mediaSource:\[([\d,\s]+)\]/) || [])[1] || need('mediaSource');
+  const text = /^\d+(\s*,\s*\d+)+$/.test(raw) ? String.fromCharCode(...raw.split(',').map(Number)) : raw;
+  return {
+    source: /^(http|\/\/)/.test(text) ? app.resolve(playerUrl, text) : app.base64(text), server: decoded('authEndpoint', 'authEndpointEncoding'),
+    csrf: decoded('csrfToken', 'csrfEncoding'), scode: need('scode'), stream: need('stream'), expires: need('expires'), device: need('deviceId'),
+    session: need('sessionId'), host: field('edgeHostId') || 's-c1',
+  };
+}
+
+const boxGame = (e, source, g) => ({ start: e.start, end: e.start + g.hours * HOUR, refs: [{ source, url: e.s.base + e.href }], ...g });
+
+// rugbybox.me: league and union. Its own league-/union- prefixes are unreliable, so known competitions decide the code first
+const RUGBYBOX = (() => {
+  const COMPETITIONS = {
+    nrc: 'Bunnings NPC', npc: 'Bunnings NPC', 'french-top-14': 'Top 14', 'top-14': 'Top 14', nrl: 'NRL', nrlw: 'NRLW', 'super-rugby': 'Super Rugby',
+    premiership: 'Premiership', urc: 'URC', 'champions-cup': 'Champions Cup', 'challenge-cup': 'Challenge Cup', 'six-nations': 'Six Nations',
+    'rugby-championship': 'Rugby Championship', 'pro-d2': 'Pro D2', 'european-cup': 'Champions Cup', 'super-league': 'Super League',
+    'world-cup': 'World Cup', internationals: 'International',
+  };
+  const LEAGUE = ['nrl', 'nrlw', 'world-cup', 'origin', 'state-of-origin', 'pacific-championships'];
+  const UNION = ['european-cup', 'champions-cup', 'challenge-cup', 'super-league', 'nrc', 'npc', 'french-top-14', 'top-14', 'pro-d2', 'premiership',
+    'urc', 'super-rugby', 'six-nations', 'rugby-championship', 'currie-cup', 'internationals'];
+  return {
+    base: 'https://rugbybox.me', name: 'RugbyBox', pages: ['/rugby-league-streams', '/rugby-union-streams'], staleDates: true,
+    game(e) {
+      const [home, away] = app.teams(e.title, true);
+      if (!home) return null;
+      const cat = e.category.replace(/^union-/, '').replace(/^league-/, '');
+      const union = LEAGUE.includes(cat) ? false : UNION.includes(cat) ? true : /^union-/.test(e.category) ? true : /^league-/.test(e.category) ? false : e.page.includes('union');
+      return boxGame(e, 'RUGBYBOX', {
+        id: 'rugbybox:' + e.href, sport: union ? 'RUGBY_UNION' : 'RUGBY_LEAGUE', home, away, hours: 2,
+        competition: app.label(e.title) || COMPETITIONS[cat] || cat.split('-').map(w => (w.length <= 3 ? w.toUpperCase() : capital(w))).join(' '),
+      });
+    },
+  };
+})();
+
+// mmabox.me: UFC, other MMA, boxing, WWE
+const MMABOX = (() => {
+  const SPORTS = { ufc: 'MMA', mma: 'MMA', bellator: 'MMA', bkfc: 'MMA', boxing: 'BOXING', wwe: 'WRESTLING' };
+  const NOT_A_FIGHT = /weigh[- ]?ins?|press conference|preview show|media day|face[- ]?offs?|countdown|open workouts?|embedded/i;
+  // Long all-caps words to title case ("GLORY" -> "Glory"); UFC, BKFC, ONE stay
+  const tidy = s => s.split(' ').map(w => (w.length >= 5 && w === w.toUpperCase() ? capital(w.toLowerCase()) : w)).join(' ');
+  const promotion = s => tidy(s.replace(/\s+\d.*$/, '') || s);
+  return {
+    base: 'https://mmabox.me', name: 'MMABox', pages: ['/mma-streams', '/ufc-streams', '/boxing-streams', '/wwe-streams'],
+    onPage(path, p) {
+      // The always-on UFC page ("UFC Events | UFC Fight Night | UFC PPV"), a backup on UFC events, and WWE's PPV one: no times on them
+      const ufc = app.find(p, /<a href="(\/ufc\/[^"]+-stream)"[^>]*>(?:(?!<\/a>).)*?<h2[^>]*>[^<]*\|[^<]*<\/h2>/s);
+      if (ufc) app.keep('ufcChannel', this.base + ufc[1]);
+      if (path === '/wwe-streams') {
+        const ppv = app.scan(p, /<a href="(\/wwe\/[^"]+-stream)"[^>]*>(?:(?!<\/a>).)*?<h2[^>]*>([^<]*)<\/h2>(?:(?!<\/a>).)*?<\/a>/s, true)
+          .find(m => !m[0].includes('<time') && m[1].includes('ppv'));
+        app.keep('wwePpv', ppv ? this.base + ppv[1] : '');
+      }
+    },
+    game(e) {
+      const sport = SPORTS[e.category];
+      if (!sport) return null;
+      if (e.title.includes(' | ')) { if (e.category === 'ufc') app.keep('ufcChannel', this.base + e.href); return null; }
+      if (NOT_A_FIGHT.test(e.title)) return null;
+      // "UFC Fight Night: Joaquin Buckley vs Mike Malott", "Glory 110: Prelims", "Cage Warriors 211"
+      let rest = e.title, card = null, event = null;
+      const c = rest.match(/^(.*?):\s*(early prelims|prelims|preliminary card|main card|undercard)$/i);
+      if (c) { rest = c[1].trim(); card = c[2].split(' ').map(w => capital(w.toLowerCase())).join(' '); }
+      const colon = rest.indexOf(': ');
+      if (colon > 0 && VS.test(rest.slice(colon + 2))) { event = rest.slice(0, colon).trim(); rest = rest.slice(colon + 2).trim(); }
+      const vs = rest.split(VS);
+      const fighters = vs.length === 2 && vs.every(v => v.trim());
+      // Numbered UFC cards keep their number: they're the big nights
+      const by = event !== null ? (/^UFC \d+$/.test(event) ? event : promotion(event)) : fighters ? (sport === 'MMA' ? 'MMA' : sport === 'BOXING' ? 'Boxing' : 'Wrestling') : promotion(rest);
+      return boxGame(e, 'MMABOX', {
+        id: 'mmabox:' + e.href, sport, home: fighters ? vs[0].trim() : [tidy(rest), card].filter(Boolean).join(' '), away: fighters ? vs[1].trim() : null,
+        competition: sport === 'WRESTLING' ? 'WWE' : [by, fighters && card].filter(Boolean).join(' · '),
+        // A whole UFC night or big boxing card runs 7 hours or more; the app takes it down when the last fight's over
+        hours: card ? 3 : e.category === 'ufc' || sport === 'BOXING' ? 9 : sport === 'WRESTLING' ? 3 : 6,
+      });
+    },
+  };
+})();
+
+// cricwatch.io: a Test is listed once a day under one page, each day a game. Finals are "TBC vs TBC" until the teams are known
+const CRICWATCH = {
+  base: 'https://cricwatch.io', name: 'CricWatch', pages: ['/all-matches-streams'],
+  game(e) {
+    if (/\bTBC\b/.test(e.title)) return null;
+    const [home, away] = app.teams(e.title, true);
+    if (!home) return null;
+    const format = { 'test-match': 'Test', 'odi-match': 'ODI', t20: 'T20' }[e.category] || spaced(e.category);
+    return boxGame(e, 'CRICWATCH', { id: 'cricwatch:' + e.href + '@' + e.start, sport: 'CRICKET', home, away, competition: format, hours: format === 'T20' ? 4 : 8 });
+  },
+};
+
+// The rest: backup links for games the other sites list, nothing of their own. The .me names redirect to wherever each lives now
+const sister = (base, name, pages, sport, teamSport, hours) => ({
+  base, name, pages,
+  game(e) {
+    if (e.title.includes(' | ')) return null;
+    const colon = e.title.indexOf(': ');
+    const named = colon > 0 && /\svs?\.?\s/i.test(e.title.slice(colon));
+    const [home, away] = app.teams(named ? e.title.slice(colon + 2) : e.title, teamSport);
+    if (!home || (teamSport && !away)) return null;
+    return boxGame(e, 'BOXNET', { id: 'box:' + base + e.href, sport, home, away, competition: named ? e.title.slice(0, colon) : spaced(e.category), hours });
+  },
+});
+const SISTERS = [
+  sister('https://soccerbox.me', 'SoccerBox', ['/football-streams'], 'FOOTBALL', true, 2),
+  sister('https://nhlbox.me', 'NHLBox', ['/nhl-streams', '/hockey-streams'], 'ICE_HOCKEY', true, 3),
+  sister('https://mlbbox.me', 'MLBBox', ['/mlb-streams', '/baseball-streams'], 'BASEBALL', true, 4),
+  sister('https://motogpstream.me', 'MotoGPStream', ['/motorsports-streams'], 'MOTORSPORT', false, 3),
+  sister('https://golfstreams.me', 'GolfStreams', ['/live-golf-streams'], 'GOLF', false, 6),
+  sister('https://dartsstreams.me', 'DartsStreams', ['/live-darts-streams'], 'DARTS', false, 5),
+  sister('https://tennisonline.im', 'TennisOnline', ['/tennis-fixtures-online-stream'], 'TENNIS', false, 3),
+  sister('https://nbabox.me', 'NBABox', ['/watch-nba-online', '/watch-nbl-online', '/watch-wnba-online', '/watch-euroleague-online'], 'BASKETBALL', true, 3),
+  sister('https://nflbox.me', 'NFLBox', ['/football/nfl-2026', '/football/nfl-2027'], 'NFL', true, 4),
+  sister('https://f1live.me', 'F1Live', ['/formula-1/tv-schedule', '/motor-racing/tv-schedule'], 'MOTORSPORT', false, 3),
+];
+
+sites.RUGBYBOX = { schedule: now => boxSchedule([RUGBYBOX], now), links: url => boxLinks(RUGBYBOX, url), resolve: boxVideo };
+sites.CRICWATCH = { schedule: now => boxSchedule([CRICWATCH], now), links: url => boxLinks(CRICWATCH, url), resolve: boxVideo };
+sites.MMABOX = {
+  schedule: now => boxSchedule([MMABOX], now),
+  links(url) {
+    const channel = app.kept('ufcChannel');
+    const ufc = url.startsWith(MMABOX.base + '/ufc/ufc-') && channel && channel !== url;
+    return boxLinks(MMABOX, url, ufc ? [{ name: 'UFC channel', quality: '', url: channel }] : []);
+  },
+  resolve: boxVideo,
+};
+sites.BOXNET = {
+  schedule: now => boxSchedule(SISTERS, now),
+  links(url) { const s = SISTERS.find(x => url.startsWith(x.base)); return s ? boxLinks(s, url) : []; },
+  resolve: boxVideo,
+};
+
+// ---- viprow.im: the schedule is in every page as window.ftbPageData = { schedule: [...], league: {...} }, and a game's own page has
+// its links in there too (empty until near the start) ----
+
+const SPORT = {
+  RUGBY_LEAGUE: 'Rugby League', RUGBY_UNION: 'Rugby Union', AFL: 'AFL', CRICKET: 'Cricket', FOOTBALL: 'Football', BASKETBALL: 'Basketball',
+  BOXING: 'Boxing', MMA: 'MMA / UFC', WRESTLING: 'Wrestling', MOTORSPORT: 'Motorsport', TENNIS: 'Tennis', NFL: 'American Football', GOLF: 'Golf',
+  DARTS: 'Darts', HORSE_RACING: 'Horse Racing', ICE_HOCKEY: 'Ice Hockey', BASEBALL: 'Baseball',
+};
+// As the app itself writes them in addresses
+const enc = s => encodeURIComponent(s).replace(/[!'()~]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase()).replace(/%20/g, '+');
+const dec = s => decodeURIComponent(s.replace(/\+/g, ' '));
+// Past its usual length a game is still handed over for a while: the app drops it once no site thinks it's on
+const stale = (end, now) => now >= end + 4 * HOUR;
+
+sites.VIPROW = (() => {
+  const BASE = 'https://viprow.im';
+  const SECTIONS = [
+    ['rugby', 'RUGBY_UNION'], ['aussie-rules', 'AFL'], ['football', 'FOOTBALL'], ['basketball', 'BASKETBALL'], ['boxing', 'BOXING'], ['mma', 'MMA'],
+    ['motorsports', 'MOTORSPORT'], ['tennis', 'TENNIS'], ['american-football', 'NFL'], ['golf', 'GOLF'], ['darts', 'DARTS'],
+    ['horse-racing', 'HORSE_RACING'], ['ice-hockey', 'ICE_HOCKEY'], ['baseball', 'BASEBALL'],
+  ];
+  // Main leagues and cups only: it lists ~500 football games a week
+  const KEEP = [
+    /^(england )?premier league$|^epl$/i, /^(uefa )?champions league$/i, /europa league/i, /conference league/i, /\ba[- ]league\b/i, /^(spain )?la liga$/i,
+    /^(italy )?serie a$/i, /^(germany )?bundesliga$/i, /^(france )?ligue 1$/i, /^england championship$/i, /fa cup/i, /efl cup|carabao|league cup/i,
+    /world cup/i, /nations league/i, /^(uefa )?euro/i, /copa america/i, /major league soccer/i, /eredivisie/i, /scottish premiership/i, /saudi.*pro league/i,
+  ];
+  const DROP = /africa|caf\b|frauen|u-?1[79]|u-?2[013]|youth/i;
+  // League and union are filed together. Union competitions are matched first; a name that says neither is union, and RugbyBox decides
+  const UNION = ['european', 'champions cup', 'premiership', 'top 14', 'pro d2', 'united rugby', 'urc', 'super rugby', 'six nations', 'rugby championship',
+    'provincial', 'npc', 'currie cup', 'wxv', 'sevens', 'bledisloe'];
+  const LEAGUE = ['league', 'nrl', 'origin', 'challenge cup', 'pacific championship'];
+  // Minutes, plus 20 for overtime and long breaks (it gives every league 180)
+  const MINUTES = { RUGBY_LEAGUE: 120, RUGBY_UNION: 120, AFL: 170, FOOTBALL: 120, BASKETBALL: 150, NFL: 210, ICE_HOCKEY: 170, BASEBALL: 210 };
+  const TEAMS = ['RUGBY_LEAGUE', 'RUGBY_UNION', 'AFL', 'FOOTBALL', 'BASKETBALL', 'NFL', 'ICE_HOCKEY', 'BASEBALL', 'TENNIS'];
+  const NAMES = {
+    'bunnings national provincial championship': 'Bunnings NPC', 'investec champions cup': 'Champions Cup', 'european rugby challenge cup': 'Challenge Cup',
+    'national hockey league': 'NHL', 'major league soccer': 'MLS', 'boxing fights': 'Boxing',
+    'epl': 'Premier League', 'australian a league': 'A-League',
+  };
+  const has = (list, s) => list.some(x => s.includes(x));
+  const whole = v => (/^\d+$/.test(String(v)) ? Number(v) : null);
+
+  function section(p, slug, sport, now) {
+    const list = app.json(p, /ftbPageData.*?\bschedule\s*:\s*/s, ['id', 'start', 'league_id', 'name']);
+    if (!Array.isArray(list)) return [];
+    const leagues = app.json(p, /ftbPageData.*?\bleague\s*:\s*/s, ['name', 'max_duration']) || {};
+    return list.map(g => {
+      const start = g && whole(g.start);
+      if (!start || start > now + 7 * 86400) return null;
+      const league = leagues[g.league_id] || {};
+      const comp = app.clean(league.name || '') || SPORT[sport];
+      const c = comp.toLowerCase();
+      let real = sport;
+      if (sport === 'RUGBY_UNION') real = has(UNION, c) ? 'RUGBY_UNION' : has(LEAGUE, c) ? 'RUGBY_LEAGUE' : 'RUGBY_UNION';
+      if (sport === 'FOOTBALL') { const f = comp.replace(/ - /g, ' '); if (!(app.wanted && app.wanted(f)) && (!KEEP.some(r => r.test(f)) || DROP.test(f))) return null; }
+      if (sport === 'NFL' && c !== 'nfl') return null;
+      const minutes = whole(league.max_duration);
+      const end = start + ((MINUTES[real] || (minutes === null ? 180 : minutes)) + 20) * 60;
+      if (stale(end, now)) return null;
+      const raw = String(g.name === undefined || g.name === null ? '' : g.name);
+      const [home, away] = app.teams(app.unescape(raw), TEAMS.includes(real));
+      if (!home) return null;
+      const shown = real === 'RUGBY_LEAGUE' && c === 'rugby world cup' ? 'Rugby League World Cup' : real === 'RUGBY_LEAGUE' && c === "women's world cup" ? "Women's Rugby League World Cup" : NAMES[c] || comp;
+      const name = enc(app.clean(raw).toLowerCase().replace(/-/g, ' ').trim().replace(/\s+/g, '-')) || 'game';
+      return { id: 'viprow:' + g.id, sport: real, home, away, competition: shown, start, end, refs: [{ source: 'VIPROW', url: BASE + '/sports/' + slug + '/' + name + '/' + g.id + '/' }] };
+    }).filter(Boolean);
+  }
+
+  // What's known about each place its links go
+  function support(url) {
+    const m = url.match(/^https?:\/\/(?:www\.)?([^\/:?#]+)(?::\d+)?([^?#]*)/);
+    if (!m) return 'UNKNOWN';
+    const [, host, path] = m;
+    if (host === 'todaystreams.cc' && path.startsWith('/play/')) return 'SUPPORTED';
+    if (host === 'todaystreams.cc' && /^\/(watch|live)\//.test(path)) return 'UNSUPPORTED';
+    if (['dlive.sx', 'thedaddy.li', 'dembed.st'].includes(host)) return 'SUPPORTED';
+    // Plays only in its own web player since 7 Dec 2026; the playlist it names refuses us
+    if (['streame.center', 'streamec.st', 'embedcenter.st', 'flyembed.cfd', 'abisnews.com', 'liveon5.zip'].includes(host)) return 'UNSUPPORTED';
+    return 'UNKNOWN';
+  }
+
+  return {
+    schedule(now) {
+      const found = SECTIONS.map(() => []);
+      app.each(SECTIONS.map(s => BASE + '/sports/' + s[0] + '/'), '', (p, i) => { found[i] = section(p, SECTIONS[i][0], SECTIONS[i][1], now); });
+      return [].concat(...found);
+    },
+    links(url) {
+      const id = (url.match(/\/(\d+)\/?$/) || [])[1];
+      const games = id && app.json(app.fetch(url, BASE + '/'), /ftbPageData.*?\bschedule\s*:\s*/s, ['links']);
+      if (!games || !games[id]) return [];
+      const raw = games[id].links;
+      if (!raw || raw === 'null') app.fail('no links yet');
+      return (Array.isArray(raw) ? raw : JSON.parse(raw)).map((l, i) => {
+        const u = String((l && l.url) || '').trim();
+        return u.startsWith('http') ? { name: app.clean(l.name || '') || 'Link ' + (i + 1), quality: String(l.quality || '').trim(), url: u, support: support(u) } : null;
+      }).filter(Boolean);
+    },
+    // Through the frames until a page names a playlist. (Its channels, /play/N, go to DaddyLive's below: the app sees to that)
+    resolve(url) {
+      let referer = BASE + '/';
+      for (let i = 0; i < 5; i++) {
+        const p = app.fetch(url, referer);
+        const m = app.find(p, /\bSRC\s*=\s*["'](https?:\/\/[^"']+\.m3u8[^"']*)["']/) || app.find(p, /["'](https?:\/\/[^"'\s]+?\.m3u8[^"'\s]*)["']/);
+        if (m) return { url: m[1].replace(/\\u0026/g, '&').replace(/\\\//g, '/').replace(/&amp;/g, '&'), headers: { Referer: url, Origin: app.origin(url), Accept: '*/*' } };
+        const next = app.scan(p, /<iframe[^>]+src=["']([^"']+)["']/i).map(f => f[1].trim().replace(/&amp;/g, '&'))
+          .find(f => f && !/about:blank|googletagmanager|doubleclick|histats|facebook/.test(f));
+        if (!next) break;
+        referer = url;
+        url = app.resolve(url, next);
+      }
+      app.fail(app.origin(url).replace(/^https?:\/\//, '') + " isn't supported yet, try another link");
+    },
+  };
+})();
+
+// ---- streamfree.top: what's on right now, 1080p, plus a few 24/7 channels (left for the app in 'streamfreeChannels') ----
+
+sites.STREAMFREE = (() => {
+  const BASE = 'https://streamfree.top';
+  const SPORTS = { soccer: 'FOOTBALL', basketball: 'BASKETBALL', hockey: 'ICE_HOCKEY', baseball: 'BASEBALL', football: 'NFL', racing: 'MOTORSPORT', tennis: 'TENNIS', cricket: 'CRICKET', combat: 'MMA' };
+  const MINUTES = { FOOTBALL: 120, BASKETBALL: 150, ICE_HOCKEY: 170, BASEBALL: 210, NFL: 210, MMA: 360, BOXING: 360 };
+  return {
+    schedule(now) {
+      const all = app.json(app.fetch(BASE + '/api/v1/streams', BASE + '/'));
+      const channels = [];
+      const games = ((all && all.streams) || []).map(s => {
+        const key = s && s.stream_key, name = app.clean((s && s.name) || ''), league = app.clean((s && s.league) || '');
+        const sport = s && (s.category === 'combat' && /box/i.test(league) ? 'BOXING' : SPORTS[s.category]);
+        if (!key || !name || !sport) return null;
+        const ref = BASE + '/player/' + s.category + '/' + key;
+        const live = (s.live_sources || []).length > 0;
+        if (!VS.test(name)) { if (live) channels.push([name, ref]); return null; }
+        const [home, away] = app.teams(name, sport !== 'MMA' && sport !== 'BOXING');
+        const start = Number(s.match_timestamp) > 0 ? Math.floor(Number(s.match_timestamp)) : now;
+        // Past its usual length it's on while it has a live feed; finished ones can stay listed for hours with none
+        const usual = start + (MINUTES[sport] || 180) * 60;
+        return { id: 'streamfree:' + key, sport, home, away, competition: league || SPORT[sport], start, end: live ? Math.max(usual, now + 1800) : usual, refs: [{ source: 'STREAMFREE', url: ref }] };
+      }).filter(Boolean);
+      app.keep('streamfreeChannels', JSON.stringify(channels));
+      return games;
+    },
+    // The first two feeds (the third was far slower); a channel's ref has its name after '#'
+    links(ref) {
+      const [page, name] = ref.split('#');
+      const [, category, key] = page.match(/\/player\/([^\/]+)\/(?:.*\/)?([^\/]+)$/);
+      const o = app.json(app.fetch(BASE + '/api/v1/sources/' + enc(key), BASE + '/'));
+      if (!o) return [];
+      const feeds = (o.live_sources || []).length ? o.live_sources : o.sources || [];
+      if (!feeds.length) app.fail('no links yet');
+      const label = name ? dec(name) + ' (StreamFree)' : 'StreamFree';
+      return feeds.map(f => String((f && f.url) || f).split('/').pop()).map(f => (f.startsWith(key) ? f.slice(key.length) : f)).filter(v => v && !/[3-9]$/.test(v)).map(v => {
+        const i = v.indexOf('p'), quality = (i < 0 ? v : v.slice(0, i)) + 'p', n = i < 0 ? '' : v.slice(i + 1);
+        return { name: label + ' ' + quality + (n ? ' ' + n : ''), quality, url: BASE + '/embed/' + category + '/' + key + v };
+      });
+    },
+    resolve(url) {
+      // From anywhere but the stream's own page (…/player/cat/key) it answers 403
+      const p = app.fetch(url, url.replace('/embed/', '/player/').replace(/\d{3,4}p\d*$/, ''));
+      const get = re => { const m = app.find(p, re); return m && m.slice(1).find(Boolean); };
+      if (get(/const IS_LIVE = (true|false)/) === 'false') app.fail('Stream not live yet');
+      const key = get(/const VARIANT = '([^']+)' \+ QUALITY|const STREAM_KEY = '([^']+)'/), quality = get(/const QUALITY = '([^']+)'/);
+      if (!key || !quality) throw new Error('StreamFree page changed');
+      const variant = key + quality + (get(/const SOURCE_SUFFIX = '([^']*)'/) || '');
+      const at = app.json(app.fetch(BASE + '/get-stream-key/' + enc(key), url)) || {};
+      const headers = { Referer: url, Origin: BASE, Accept: '*/*' };
+      if (at.is_external) {
+        if (String(at.external_url).includes('.m3u8')) return { url: at.external_url, headers };
+        app.fail(app.origin(String(at.external_url)).replace(/^https?:\/\//, '') + " isn't supported yet, try another link");
+      }
+      const server = at.server_name || 'origin';
+      if (server === 'tiktok') app.fail("This feed isn't supported yet");
+      const path = server === 'origin' ? '/live/' : server === 'externalcdn' ? '/live-externalcdn/' : '/live-cdn/';
+      // Its token, by quality or (since 27 Nov 2026) by the whole variant, with _ta/_s/_sa added
+      let t = null;
+      try { const all = JSON.parse(get(/const _0x = (\{.*?\});/)); t = all[variant] || all[quality]; } catch (e) { /* none */ }
+      const token = !t ? '' : '?' + ('_s' in t ? ['_t', '_ta', '_e', '_s', '_sa'] : ['_t', '_e', '_n']).map(k => k + '=' + (t[k] === undefined ? '' : t[k])).join('&');
+      // Both of its own servers have every segment: each line gets the other as its backup
+      return { url: BASE + path + variant + '/index.m3u8' + token, headers, servers: ['https://cdn1.strmfree.st', BASE] };
+    },
+  };
+})();
+
+// ---- thedaddy.li: the home page is the whole schedule: a day, categories, and per event a time, a title and every TV channel that has
+// it, as /watch.php?id=N. The channels play through tvnow247 ----
+
+sites.DADDYLIVE = (() => {
+  const BASE = 'https://thedaddy.li';
+  const CATEGORIES = [
+    [/^Rugby League/i, 'RUGBY_LEAGUE'], [/^Rugby Union/i, 'RUGBY_UNION'], [/^Aussie rules/i, 'AFL'], [/^Cricket/i, 'CRICKET'], [/^MMA|^UFC/i, 'MMA'],
+    [/^Boxing/i, 'BOXING'], [/^Wrestling/i, 'WRESTLING'], [/Soccer|Football \(Soccer\)|Champions League|Premier League/i, 'FOOTBALL'],
+    [/^NBA|^Basketball|Euroleague/i, 'BASKETBALL'], [/^Am\. Football \((NFL|NCAAF)\)/i, 'NFL'], [/^NHL|^Ice Hockey/i, 'ICE_HOCKEY'],
+    [/^Baseball \(MLB\)/i, 'BASEBALL'], [/^Tennis/i, 'TENNIS'], [/^Golf/i, 'GOLF'], [/^Darts/i, 'DARTS'], [/^Horse Racing/i, 'HORSE_RACING'], [/^Motorsport/i, 'MOTORSPORT'],
+  ];
+  // Short for fights: it never takes a finished one down. The fight sites keep one that runs on up for longer
+  const HOURS = { RUGBY_LEAGUE: 2, RUGBY_UNION: 2, AFL: 3, CRICKET: 8, MMA: 4, BOXING: 4, WRESTLING: 3, FOOTBALL: 2, NFL: 4, BASEBALL: 4 };
+  const ENGLISH = /\b(AU|UK|USA|US|NZ|Australia|Fox (League|Footy|Cricket)|Sky Sports?|TNT Sports|ESPN|Viaplay Sports \d UK|beIN SPORTS (USA|Australia)|CBS|NBC|ABC|TSN|Sportsnet|UFC Fight Pass|Paramount|ENG)\b/i;
+  const AMATEUR = /college|ncaa|\bU\d\d\b|freestyle|greco|olympic|university/i;
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+  // "Friday 16th Oct 2026 - Schedule Time UK GMT", typos after the number and all: that day's start, in UTC
+  function day(text) {
+    const m = text.split(' - ')[0].replace(/(\d)[a-zA-Z]+\b/g, '$1').trim().match(/^(\w+) (\d{1,2}) ([A-Za-z]{3})[a-z]* (\d{4})$/);
+    const month = m ? MONTHS.indexOf(m[3]) : -1;
+    if (month < 0) return null;
+    const at = new Date(Date.UTC(Number(m[4]), month, Number(m[2])));
+    return WEEK[at.getUTCDay()] === m[1] ? at.getTime() / 1000 : null;
+  }
+
+  function event(sport, start, rawTitle, channelsHtml, now) {
+    const title = app.clean(app.unescape(rawTitle));
+    if (/\bTBC\b/.test(title) || (sport === 'WRESTLING' && AMATEUR.test(title))) return null;
+    const end = start + (HOURS[sport] || 3) * HOUR;
+    if (stale(end, now)) return null;
+    const channels = unique([...channelsHtml.matchAll(/href="\/watch\.php\?id=(\d+)"[^>]*>([^<]*)<\/a>/g)], m => m[1]).map(m => [m[1], app.clean(app.unescape(m[2]))]);
+    if (!channels.length) return null;
+    // "World Cup : Samoa vs France", "PFL Chicago (Main Card) : A vs B", "BISON KOMBAT 10"
+    const colon = title.indexOf(' : ');
+    const comp = (colon < 0 ? '' : title.slice(0, colon)).replace(/\s*\(Main Card\)/gi, '').trim();
+    const [home, away] = app.teams(title, !['MMA', 'BOXING', 'WRESTLING'].includes(sport));
+    if (!home) return null;
+    return {
+      id: 'daddylive:' + start + ':' + channels[0][0] + ':' + home.toLowerCase(), sport, home, away,
+      competition: (comp.toUpperCase() === 'NCAAF' ? 'College Football' : comp) || app.label(title) || SPORT[sport], start, end,
+      refs: [...channels.filter(c => ENGLISH.test(c[1])), ...channels.filter(c => !ENGLISH.test(c[1]))].map(c => ({ source: 'DADDYLIVE', url: BASE + '/watch.php?id=' + c[0] + '#' + enc(c[1]) })),
+    };
+  }
+
+  return {
+    seconds: { resolve: 30 }, // tvnow247 takes up to 20 s for a channel it hasn't looked up lately
+    schedule(now) {
+      const p = app.fetch(BASE + '/');
+      const games = [];
+      const days = app.scan(p, /schedule__dayTitle">([^<]*)/);
+      days.forEach((d, i) => {
+        const date = day(d[1]);
+        // The page keeps an old placeholder day; only today's schedule matters
+        if (date === null || Math.floor(Math.abs(now - date) / 86400) > 2) return;
+        const section = app.cut(p, d.index, days[i + 1] && days[i + 1].index);
+        const cats = app.scan(section, /card__meta">([^<]*)/);
+        cats.forEach((c, n) => {
+          const name = app.unescape(c[1]).trim();
+          const sport = (CATEGORIES.find(x => x[0].test(name)) || [])[1];
+          const body = app.cut(section, c.index, cats[n + 1] && cats[n + 1].index);
+          // Fight nights are filed under changing categories ("PPV Events"); the title says what it is. Past midnight comes last
+          let last = -1, next = 0;
+          if (sport || app.find(body, /schedule__eventTitle">[^<]*\b(?:UFC|PFL|Bellator)\b/i)) {
+            for (const m of app.scan(body, /data-time="(\d{1,2}):(\d{2})".*?schedule__eventTitle">([^<]*)<.*?schedule__channels">(.*?)<\/div>/s)) {
+              const time = Number(m[1]) * 60 + Number(m[2]);
+              if (Number(m[1]) > 23 || Number(m[2]) > 59) continue;
+              if (time < last) next = 86400;
+              last = time;
+              const what = sport || (/\b(UFC|PFL|Bellator)\b/i.test(m[3]) ? 'MMA' : null);
+              const g = what && event(what, date + next + time * 60, m[3], m[4], now);
+              if (g) games.push(g);
+            }
+          }
+          app.drop(body);
+        });
+        app.drop(section);
+      });
+      return games;
+    },
+    resolve(url) {
+      const id = (url.match(/id=(\d+)/) || [])[1];
+      let o;
+      try { o = app.json(app.fetch('https://chat.cfbu247.sbs/api/resolve-dlstream/' + id, 'https://tvnow247.top/')); } catch (e) { app.fail("tvnow247 didn't answer (" + String(e.message).replace(/[\[\]]/g, '') + ')'); }
+      const video = o && (o.m3u8 || o.proxyPlaylistUrl);
+      if (!video) app.fail('channel offline');
+      // The servers want the page the stream is really on as the referrer; some answers leave it out, but each segment's token has it
+      let page = /^http/.test(o.referer || '') ? o.referer : null;
+      if (!page) {
+        try {
+          const line = app.find(app.fetch(video), /\/api\/proxy\/seg\?[^\s]*?\btoken=([^&\s]+)/);
+          page = line && JSON.parse(app.base64(line[1])).referer;
+        } catch (e) { /* without it */ }
+      }
+      if (!/^http/.test(page || '')) return { url: video, headers: { Accept: '*/*' } };
+      // Its proxy's lines name the real segment in u=: that's fetched, with the proxy as its backup
+      return { url: video, headers: { Accept: '*/*', Referer: app.origin(page) + '/', Origin: app.origin(page) }, segment: 'u' };
+    },
+  };
+})();
