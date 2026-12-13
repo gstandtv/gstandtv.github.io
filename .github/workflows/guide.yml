@@ -34,6 +34,6 @@ jobs:
         run: |
           cd out
           git init -q -b guide-data
-          git add guide.json
+          git add guide.json games.json
           git -c user.name=gstandtv -c user.email=343703114+gstandtv@users.noreply.github.com commit -q -m "Live TV guide"
           git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" guide-data

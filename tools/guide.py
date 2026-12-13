@@ -20,6 +20,7 @@ Usage: python tools/guide.py [out.json]   (default guide.json in the current fol
 import gzip
 import html
 import json
+import os
 import re
 import sys
 import time
@@ -59,6 +60,11 @@ ANCHORS = [
     ("UK", "ITV1 HD", re.compile(r"^ITV Evening News$"), 18, 30, LONDON),
     ("UK", "BBC One Lon HD", re.compile(r"^BBC News at One\b"), 13, 0, LONDON),
 ]
+
+# A live game named by its two sides: "LIVE: NFL - Bengals vs. Chiefs", "Live NFL Falcons @ Browns", "Live MNF: Hull City v Spurs"
+LIVE = re.compile(r"\blive\b", re.I)
+SIDES = re.compile(r"\S\s+(?:v|vs\.?|@)\s+\S", re.I)
+OLD = re.compile(r"\b(?:hlts|highlights|replay|encore|classic|pre-?game|gameday|build-?up)\b|\blive (?:at|from) ", re.I)
 
 PROGRAMME = re.compile(r"<programme ([^>]*)>\s*<title[^>]*>([^<]*)</title>")
 CHANNEL = re.compile(r'<channel id="([^"]+)">(.*?)</channel>', re.S)
@@ -319,6 +325,13 @@ def main():
     }
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
+    # Which channel has which game, where the listings name it: a few KB the apps read to know what's surely on a channel
+    # (14 Dec 2026; tv.grandstand.app.sources.OnAir)
+    games = [[c["n"], c["c"], s, d, t] for c in channels for s, d, t in c["p"] if s + d > now - HALF_HOUR and LIVE.search(t) and SIDES.search(t) and not OLD.search(t)]
+    games_path = os.path.join(os.path.dirname(out_path), "games.json")
+    with open(games_path, "w", encoding="utf-8") as f:
+        json.dump({"updated": doc["updated"], "games": games}, f, ensure_ascii=False, separators=(",", ":"))
+    print(f"{len(games)} live games named, on {len({(g[0], g[1]) for g in games})} channels")
     print(f"{len(channels)} channels ({added} from the second guide); lined up: {ok} right, {len(moved)} moved, {unchecked} unchecked")
     for k, v in sorted(moved.items()):
         print(f"  moved {v:+} h: {k}")
