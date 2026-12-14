@@ -2,8 +2,10 @@
   "version": 1,
   "moves": {},
   "off": [],
-  "updated": "2026-12-14T14:45:43Z",
+  "updated": "2026-12-14T17:46:26Z",
   "hide": [
+    "BOXNET:SoccerBox 1@atalanta genoa",
+    "BOXNET:SoccerBox@atalanta genoa",
     "CDNLIVE:Stan Sport 10 AU",
     "CDNLIVE:Stan Sport 11 AU",
     "CDNLIVE:Stan Sport 12 AU",
