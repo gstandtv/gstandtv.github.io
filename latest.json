@@ -1,8 +1,8 @@
 {
-  "versionCode": 68,
-  "versionName": "0.5.61",
-  "apk": "https://gstandtv.github.io/GrandStand-0.5.61.apk",
-  "sha256": "712d46699a597e0b73e14806e0f1bb21b9217643b8d83d9d8e76a7b89f3e2ad8",
-  "size": 50316748,
-  "notes": "Turn your phone sideways and the video fills the screen. Buttons respond faster when you open a game. Fixed skips and repeats on some live streams. Channel 10 comes first on the UFC prelims. From now on, most link fixes reach you without an update."
+  "versionCode": 69,
+  "versionName": "0.5.62",
+  "apk": "https://gstandtv.github.io/GrandStand-0.5.62.apk",
+  "sha256": "6c96dae9f4ef926565facf86d615e28531dce95f111a4c4ca510b1eb8cf97a8f",
+  "size": 50349516,
+  "notes": "The best links now come first: the right game, then smooth, then the sharpest picture. Each link shows its real quality and how well it's running. Really low quality streams are hidden when there's something better. Links that don't work are skipped much faster. On phones, tap a replay, movie or show to pause, skip or drag to any point. Split screen is steadier."
 }
