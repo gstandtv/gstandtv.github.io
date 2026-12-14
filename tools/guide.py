@@ -65,6 +65,8 @@ ANCHORS = [
 LIVE = re.compile(r"\blive\b", re.I)
 SIDES = re.compile(r"\S\s+(?:v|vs\.?|@)\s+\S", re.I)
 OLD = re.compile(r"\b(?:hlts|highlights|replay|encore|classic|pre-?game|gameday|build-?up)\b|\blive (?:at|from) ", re.I)
+# An old one, by its year ("2022 Softball Championship", "2000's Classic Matches")
+AGO = re.compile(r"\b(?:19|20)\d\d(?:'?s)?\b|\bmini\b", re.I)
 
 PROGRAMME = re.compile(r"<programme ([^>]*)>\s*<title[^>]*>([^<]*)</title>")
 CHANNEL = re.compile(r'<channel id="([^"]+)">(.*?)</channel>', re.S)
@@ -327,11 +329,16 @@ def main():
         json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
     # Which channel has which game, where the listings name it: a few KB the apps read to know what's surely on a channel
     # (14 Dec 2026; tv.grandstand.app.sources.OnAir)
-    games = [[c["n"], c["c"], s, d, t] for c in channels for s, d, t in c["p"] if s + d > now - HALF_HOUR and LIVE.search(t) and SIDES.search(t) and not OLD.search(t)]
+    named = [[c["n"], c["c"], s, d, t] for c in channels for s, d, t in c["p"] if s + d > now - HALF_HOUR and SIDES.search(t) and not OLD.search(t)]
+    games = [g for g in named if LIVE.search(g[4])]
+    # Ones that don't say they're live (Sky Sport NZ never does, "NHL: Buffalo v Ottawa" on ITV4): the app takes one only
+    # when it starts with a game between the same two and lasts like one, so a replay doesn't pass for it
+    maybe = [g for g in named if not LIVE.search(g[4]) and g[3] >= 90 * 60 and not AGO.search(g[4])]
     games_path = os.path.join(os.path.dirname(out_path), "games.json")
     with open(games_path, "w", encoding="utf-8") as f:
-        json.dump({"updated": doc["updated"], "games": games}, f, ensure_ascii=False, separators=(",", ":"))
+        json.dump({"updated": doc["updated"], "games": games, "maybe": maybe}, f, ensure_ascii=False, separators=(",", ":"))
     print(f"{len(games)} live games named, on {len({(g[0], g[1]) for g in games})} channels")
+    print(f"{len(maybe)} more that don't say whether they're live")
     print(f"{len(channels)} channels ({added} from the second guide); lined up: {ok} right, {len(moved)} moved, {unchecked} unchecked")
     for k, v in sorted(moved.items()):
         print(f"  moved {v:+} h: {k}")
