@@ -1,8 +1,8 @@
 {
-  "versionCode": 69,
-  "versionName": "0.5.62",
-  "apk": "https://gstandtv.github.io/GrandStand-0.5.62.apk",
-  "sha256": "6c96dae9f4ef926565facf86d615e28531dce95f111a4c4ca510b1eb8cf97a8f",
-  "size": 50349516,
-  "notes": "The best links now come first: the right game, then smooth, then the sharpest picture. Each link shows its real quality and how well it's running. Really low quality streams are hidden when there's something better. Links that don't work are skipped much faster. On phones, tap a replay, movie or show to pause, skip or drag to any point. Split screen is steadier."
+  "versionCode": 70,
+  "versionName": "0.5.63",
+  "apk": "https://gstandtv.github.io/GrandStand-0.5.63.apk",
+  "sha256": "54136385de9070cfad95c30718d6d583e35a17f47e31cfd86ec8e91e73c4dad5",
+  "size": 50382284,
+  "notes": "Movies and shows play in 4K first if your stick and TV can show it, and drop to 1080p by themselves if your internet can't keep up. Clearer talking lifts quiet voices and holds back loud scenes. Picture quality, sound and subtitles are now under one Audio & video button in live streams. Quiet streams are turned up. Some big football games that were missing now show up, and some games have extra channels. One press of Back closes a list in the movie, show and replay player."
 }
