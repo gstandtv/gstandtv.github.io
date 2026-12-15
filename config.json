@@ -2,7 +2,7 @@
   "version": 1,
   "moves": {},
   "off": [],
-  "updated": "2026-12-15T02:48:29Z",
+  "updated": "2026-12-15T03:19:53Z",
   "hide": [
     "BOXNET:SoccerBox 1@atalanta genoa",
     "BOXNET:SoccerBox 1@espanyol celta vigo",
@@ -63,7 +63,9 @@
     "PLEX:World Surf League 24/7",
     "PLEX:XFC TV",
     "PLEX:pocket.watch Game-On",
-    "STREAMFREE:StreamFree 1080p@montreal canadiens edmonton oilers"
+    "STREAMFREE:StreamFree 1080p@los angeles lakers new orleans pelicans",
+    "STREAMFREE:StreamFree 1080p@montreal canadiens edmonton oilers",
+    "STREAMFREE:StreamFree 1080p@san jose sharks vancouver canucks"
   ],
   "links": [],
   "reports": "gs-q-3px0rqe8ufulrj96"
