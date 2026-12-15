@@ -2,7 +2,7 @@
   "version": 1,
   "moves": {},
   "off": [],
-  "updated": "2026-12-15T00:19:11Z",
+  "updated": "2026-12-15T00:48:20Z",
   "hide": [
     "BOXNET:SoccerBox 1@atalanta genoa",
     "BOXNET:SoccerBox 1@espanyol celta vigo",
@@ -13,6 +13,7 @@
     "BOXNET:SoccerBox@hull city tottenham hotspur",
     "BOXNET:SoccerBox@juventus monza",
     "CDNLIVE:ESPN 2 AU@orlando magic philadelphia 76ers",
+    "CDNLIVE:Monumental Sports Network US@boston celtics washington wizards",
     "CDNLIVE:Stan Sport 10 AU",
     "CDNLIVE:Stan Sport 11 AU",
     "CDNLIVE:Stan Sport 12 AU",
@@ -27,7 +28,9 @@
     "CDNLIVE:Stan Sport 6 AU",
     "CDNLIVE:Stan Sport 7 AU",
     "CDNLIVE:Stan Sport 9 AU",
+    "CDNLIVE:Viaplay Sports 2 UK@montreal canadiens edmonton oilers",
     "DADDYLIVE:5 USA",
+    "DADDYLIVE:Backup Stream@boston celtics washington wizards",
     "DADDYLIVE:Backup Stream@charlotte hornets toronto raptors",
     "DADDYLIVE:Backup Stream@detroit pistons brooklyn nets",
     "DADDYLIVE:DAZN 1 UK",
@@ -55,7 +58,8 @@
     "PLEX:Unbeaten",
     "PLEX:World Surf League 24/7",
     "PLEX:XFC TV",
-    "PLEX:pocket.watch Game-On"
+    "PLEX:pocket.watch Game-On",
+    "STREAMFREE:StreamFree 1080p@montreal canadiens edmonton oilers"
   ],
   "links": [],
   "reports": "gs-q-3px0rqe8ufulrj96"
