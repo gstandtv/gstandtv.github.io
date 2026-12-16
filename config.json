@@ -2,7 +2,7 @@
   "version": 1,
   "moves": {},
   "off": [],
-  "updated": "2026-12-16T16:45:54Z",
+  "updated": "2026-12-16T20:16:35Z",
   "hide": [
     "BOXNET:SoccerBox",
     "BOXNET:SoccerBox 1",
@@ -24,6 +24,7 @@
     "CRICWATCH:CricWatch 3@premier league auction",
     "DADDYLIVE:5 USA",
     "DADDYLIVE:DAZN 1 UK",
+    "DADDYLIVE:ITV 1 UK@liverpool bournemouth",
     "DADDYLIVE:Sky Comedy UK",
     "DADDYLIVE:Sky Showcase UK",
     "DADDYLIVE:TNT Sports 6 UK",
