@@ -2,7 +2,7 @@
   "version": 1,
   "moves": {},
   "off": [],
-  "updated": "2026-12-16T02:50:32Z",
+  "updated": "2026-12-16T03:19:22Z",
   "hide": [
     "BOXNET:SoccerBox",
     "BOXNET:SoccerBox 1",
@@ -44,6 +44,7 @@
     "DADDYLIVE:Sky Comedy UK",
     "DADDYLIVE:Sky Showcase UK",
     "DADDYLIVE:Sky Sports Main Event@manchester city bradford",
+    "DADDYLIVE:Sky Sports+@cleveland cavaliers san antonio spurs",
     "DADDYLIVE:Sportsnet East@boston bruins florida panthers",
     "DADDYLIVE:Sportsnet Ontario@boston bruins florida panthers",
     "DADDYLIVE:TNT Sports 6 UK",
