@@ -2,7 +2,7 @@
   "version": 1,
   "moves": {},
   "off": [],
-  "updated": "2026-12-16T03:19:22Z",
+  "updated": "2026-12-16T05:14:18Z",
   "hide": [
     "BOXNET:SoccerBox",
     "BOXNET:SoccerBox 1",
@@ -64,7 +64,9 @@
     "IPTV:Disney Channel EMEA",
     "IPTV:Investigation Discovery HD",
     "IPTV:JimJam Europe",
+    "IPTV:NBA TV HD",
     "IPTV:Nick Jr HD",
+    "IPTV:Reuters TV",
     "IPTV:Space Live powered by sen",
     "IPTV:TNT HD",
     "PLEX:Beyblade",
