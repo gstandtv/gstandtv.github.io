@@ -1,8 +1,8 @@
 {
-  "versionCode": 71,
-  "versionName": "0.5.64",
-  "apk": "https://gstandtv.github.io/GrandStand-0.5.64.apk",
-  "sha256": "e58081f4607870ba524c70f31026f5a6b1fd8bf93025b5e0bed0e7d579daa494",
-  "size": 50382296,
-  "notes": "Less buffering: when a stream's main server keeps failing, the app switches to the backup server and goes back once the main one recovers. Live Sport lists games 30 minutes before they start, with the start time on them. Your device keeps its Wi-Fi at full power while something is playing. We can now put a short message on your screen when there's something you need to know. Once a day the app notes that your device was used: a scrambled code, the app version and the day, nothing about what you watch."
+  "versionCode": 72,
+  "versionName": "0.5.65",
+  "apk": "https://gstandtv.github.io/GrandStand-0.5.65.apk",
+  "sha256": "d014587b079ea90bd90ba6c887007865339de07564591e4f257dc3d2fa3eec0b",
+  "size": 50382284,
+  "notes": "American live TV fixed: sorry about this one. We found a problem that stopped some US, UK and Canadian channels from playing, and it's now patched."
 }
