@@ -17,21 +17,21 @@
       "localizedDescription": "Live sport from every source in one place, free-to-air and sports channels, Twitch, full-game replays, and movies and TV shows (with a TorBox account).",
       "versions": [
         {
+          "version": "0.1.27",
+          "buildVersion": "28",
+          "size": 20904197,
+          "date": "2026-12-16T05:40:31Z",
+          "downloadURL": "https://gstandtv.github.io/ios/GrandStand-0.1.27.ipa",
+          "localizedDescription": "Link results now show as each one comes in, instead of all at the end. Italian channels are left out of a game's links, as on the Firestick.",
+          "minOSVersion": "16.0"
+        },
+        {
           "version": "0.1.26",
           "buildVersion": "27",
           "size": 20901714,
           "date": "2026-12-16T02:06:55Z",
           "downloadURL": "https://gstandtv.github.io/ios/GrandStand-0.1.26.ipa",
           "localizedDescription": "Fixes to links and games now reach your iPhone without an update. Links are put in order of how well they play, with what each one is and how it's running, and there's a Refresh links button. Live Sport shows games 30 minutes before they start. Some games have extra channels. Streams go to a backup server when the main one fails, and a dead link gives up in seconds. Once a day the app notes that your device was used: a scrambled code, the app version and the day, nothing about what you watch.",
-          "minOSVersion": "16.0"
-        },
-        {
-          "version": "0.1.25",
-          "buildVersion": "26",
-          "size": 20641306,
-          "date": "2026-12-15T23:12:14Z",
-          "downloadURL": "https://gstandtv.github.io/ios/GrandStand-0.1.25.ipa",
-          "localizedDescription": "Live TV opens on the channels you watched last. A free-to-air game no longer shows twice. Fights keep all their links until they finish.",
           "minOSVersion": "16.0"
         }
       ],
