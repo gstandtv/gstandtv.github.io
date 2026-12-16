@@ -2,7 +2,7 @@
   "version": 1,
   "moves": {},
   "off": [],
-  "updated": "2026-12-16T07:09:18Z",
+  "updated": "2026-12-16T07:09:57Z",
   "hide": [
     "BOXNET:SoccerBox",
     "BOXNET:SoccerBox 1",
@@ -23,6 +23,8 @@
     "CDNLIVE:Stan Sport 7 AU",
     "CDNLIVE:Stan Sport 9 AU",
     "CDNLIVE:Viaplay Sports 2 UK@minnesota wild toronto maple leafs",
+    "CRICWATCH:CricWatch 2@premier league auction",
+    "CRICWATCH:CricWatch 3@premier league auction",
     "DADDYLIVE:5 USA",
     "DADDYLIVE:Backup Stream@boston bruins florida panthers",
     "DADDYLIVE:Backup Stream@buffalo sabres calgary flames",
