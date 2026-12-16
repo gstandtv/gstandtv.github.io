@@ -1,8 +1,8 @@
 {
-  "versionCode": 70,
-  "versionName": "0.5.63",
-  "apk": "https://gstandtv.github.io/GrandStand-0.5.63.apk",
-  "sha256": "54136385de9070cfad95c30718d6d583e35a17f47e31cfd86ec8e91e73c4dad5",
-  "size": 50382284,
-  "notes": "Movies and shows play in 4K first if your stick and TV can show it, and drop to 1080p by themselves if your internet can't keep up. Clearer talking lifts quiet voices and holds back loud scenes. Picture quality, sound and subtitles are now under one Audio & video button in live streams. Quiet streams are turned up. Some big football games that were missing now show up, and some games have extra channels. One press of Back closes a list in the movie, show and replay player."
+  "versionCode": 71,
+  "versionName": "0.5.64",
+  "apk": "https://gstandtv.github.io/GrandStand-0.5.64.apk",
+  "sha256": "e58081f4607870ba524c70f31026f5a6b1fd8bf93025b5e0bed0e7d579daa494",
+  "size": 50382296,
+  "notes": "Less buffering: when a stream's main server keeps failing, the app switches to the backup server and goes back once the main one recovers. Live Sport lists games 30 minutes before they start, with the start time on them. Your device keeps its Wi-Fi at full power while something is playing. We can now put a short message on your screen when there's something you need to know. Once a day the app notes that your device was used: a scrambled code, the app version and the day, nothing about what you watch."
 }
