@@ -6,12 +6,14 @@
     "https://nflbox.me": "https://nflbox.sx"
   },
   "off": [],
-  "updated": "2026-12-17T02:22:57Z",
+  "updated": "2026-12-17T02:50:42Z",
   "hide": [
     "BOXNET:NBABox",
     "BOXNET:NBABox 1",
     "BOXNET:NBABox 2",
     "BOXNET:NHLBox 1@anaheim ducks vancouver canucks",
+    "BOXNET:NHLBox 1@philadelphia flyers new york rangers",
+    "BOXNET:NHLBox@philadelphia flyers new york rangers",
     "BOXNET:SoccerBox",
     "BOXNET:SoccerBox 1",
     "BOXNET:SoccerBox 2@crystal palace sunderland",
@@ -40,7 +42,6 @@
     "DADDYLIVE:NBA League Pass@oklahoma city thunder sacramento kings",
     "DADDYLIVE:NBA League Pass@toronto raptors san antonio spurs",
     "DADDYLIVE:NHL Gamecenter@anaheim ducks vancouver canucks",
-    "DADDYLIVE:NHL Gamecenter@philadelphia flyers new york rangers",
     "DADDYLIVE:Sky Comedy UK",
     "DADDYLIVE:Sky Showcase UK",
     "DADDYLIVE:Sky Sports Main Event@boston celtics washington wizards",
