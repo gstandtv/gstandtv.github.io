@@ -6,11 +6,13 @@
     "https://nflbox.me": "https://nflbox.sx"
   },
   "off": [],
-  "updated": "2026-12-17T22:37:37Z",
+  "updated": "2026-12-18T00:20:31Z",
   "hide": [
     "BOXNET:NBABox",
     "BOXNET:NBABox 1",
     "BOXNET:NBABox 2",
+    "BOXNET:NHLBox 3@pittsburgh penguins los angeles kings",
+    "BOXNET:NHLBox 5@pittsburgh penguins los angeles kings",
     "BOXNET:SoccerBox",
     "BOXNET:SoccerBox 1",
     "CDNLIVE:Stan Sport 10 AU",
@@ -30,8 +32,16 @@
     "CRICWATCH:CricWatch 2@premier league auction",
     "CRICWATCH:CricWatch 3@premier league auction",
     "DADDYLIVE:5 USA",
+    "DADDYLIVE:Backup Stream@indiana pacers portland trail blazers",
     "DADDYLIVE:DAZN 1 UK",
     "DADDYLIVE:ITV 1 UK@fleetwood town everton",
+    "DADDYLIVE:NBA League Pass@indiana pacers portland trail blazers",
+    "DADDYLIVE:NBA League Pass@philadelphia 76ers dallas mavericks",
+    "DADDYLIVE:NHL Gamecenter@boston bruins st louis blues",
+    "DADDYLIVE:NHL Gamecenter@columbus blue jackets seattle kraken",
+    "DADDYLIVE:NHL Gamecenter@pittsburgh penguins los angeles kings",
+    "DADDYLIVE:NHL Gamecenter@tampa bay lightning calgary flames",
+    "DADDYLIVE:NHL Gamecenter@washington capitals detroit red wings",
     "DADDYLIVE:Sky Comedy UK",
     "DADDYLIVE:Sky Showcase UK",
     "DADDYLIVE:Sky Sports Main Event@fleetwood town everton",
@@ -64,7 +74,9 @@
     "PLEX:Unbeaten",
     "PLEX:World Surf League 24/7",
     "PLEX:XFC TV",
-    "PLEX:pocket.watch Game-On"
+    "PLEX:pocket.watch Game-On",
+    "STREAMFREE:StreamFree 1080p@columbus blue jackets seattle kraken",
+    "STREAMFREE:StreamFree 1080p@washington capitals detroit red wings"
   ],
   "links": [],
   "reports": "gs-q-3px0rqe8ufulrj96"
