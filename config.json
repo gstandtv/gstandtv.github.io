@@ -6,12 +6,13 @@
     "https://nflbox.me": "https://nflbox.sx"
   },
   "off": [],
-  "updated": "2026-12-18T18:16:17Z",
+  "updated": "2026-12-18T19:47:53Z",
   "hide": [
     "BOXNET:NBABox",
     "BOXNET:NBABox 1",
     "BOXNET:NBABox 2",
     "BOXNET:NHLBox 1@ottawa senators chicago blackhawks",
+    "BOXNET:NHLBox@ottawa senators chicago blackhawks",
     "BOXNET:SoccerBox",
     "BOXNET:SoccerBox 1",
     "CDNLIVE:NBC Universo US@frosinone lazio",
