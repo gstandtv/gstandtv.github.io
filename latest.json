@@ -1,8 +1,8 @@
 {
-  "versionCode": 72,
-  "versionName": "0.5.65",
-  "apk": "https://gstandtv.github.io/GrandStand-0.5.65.apk",
-  "sha256": "d014587b079ea90bd90ba6c887007865339de07564591e4f257dc3d2fa3eec0b",
+  "versionCode": 73,
+  "versionName": "0.5.66",
+  "apk": "https://gstandtv.github.io/GrandStand-0.5.66.apk",
+  "sha256": "bdd16695c2797137c12518e6b0d260dc35c412ea47a2e0166d7031054b4ad63c",
   "size": 50382284,
-  "notes": "American live TV fixed: sorry about this one. We found a problem that stopped some US, UK and Canadian channels from playing, and it's now patched."
+  "notes": "More Live TV channels: we can now add channels from more places, starting with US channels like Starz, OWN, Nat Geo Wild, E!, HLN and WE tv, plus working copies of CNN and Fox News."
 }
