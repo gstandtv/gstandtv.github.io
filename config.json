@@ -6,13 +6,14 @@
     "https://nflbox.me": "https://nflbox.sx"
   },
   "off": [],
-  "updated": "2026-12-18T14:45:41Z",
+  "updated": "2026-12-18T17:47:03Z",
   "hide": [
     "BOXNET:NBABox",
     "BOXNET:NBABox 1",
     "BOXNET:NBABox 2",
     "BOXNET:SoccerBox",
     "BOXNET:SoccerBox 1",
+    "CDNLIVE:NBC Universo US@frosinone lazio",
     "CDNLIVE:Stan Sport 10 AU",
     "CDNLIVE:Stan Sport 11 AU",
     "CDNLIVE:Stan Sport 12 AU",
@@ -40,6 +41,7 @@
     "DADDYLIVE:TNT Sports 8 UK",
     "DADDYLIVE:TNT Sports 9 UK",
     "DADDYLIVE:WWE Network",
+    "DADDYLIVE:beIN SPORTS Australia 3@frosinone lazio",
     "DADDYLIVE:beIN Sports 1",
     "DADDYLIVE:beIN Sports 2",
     "DADDYLIVE:beIN Sports 3",
