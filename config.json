@@ -6,7 +6,7 @@
     "https://nflbox.me": "https://nflbox.sx"
   },
   "off": [],
-  "updated": "2026-12-19T01:51:24Z",
+  "updated": "2026-12-19T02:20:13Z",
   "hide": [
     "BOXNET:NBABox",
     "BOXNET:NBABox 1",
@@ -16,6 +16,7 @@
     "BOXNET:NHLBox 1@ottawa senators chicago blackhawks",
     "BOXNET:NHLBox 1@philadelphia flyers detroit red wings",
     "BOXNET:NHLBox 1@pittsburgh penguins seattle kraken",
+    "BOXNET:NHLBox@buffalo sabres montreal canadiens",
     "BOXNET:NHLBox@new york rangers nashville predators",
     "BOXNET:NHLBox@ottawa senators chicago blackhawks",
     "BOXNET:NHLBox@philadelphia flyers detroit red wings",
@@ -48,7 +49,6 @@
     "DADDYLIVE:Backup Stream@milwaukee bucks phoenix suns",
     "DADDYLIVE:DAZN 1 UK",
     "DADDYLIVE:NBA League Pass@brooklyn nets orlando magic",
-    "DADDYLIVE:NBA League Pass@detroit pistons cleveland cavaliers",
     "DADDYLIVE:NBA League Pass@memphis grizzlies houston rockets",
     "DADDYLIVE:NBA League Pass@miami heat los angeles clippers",
     "DADDYLIVE:NBA League Pass@milwaukee bucks phoenix suns",
