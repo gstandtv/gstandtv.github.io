@@ -6,7 +6,7 @@
     "https://nflbox.me": "https://nflbox.sx"
   },
   "off": [],
-  "updated": "2026-12-19T13:46:20Z",
+  "updated": "2026-12-19T14:18:03Z",
   "hide": [
     "BOXNET:NBABox",
     "BOXNET:NBABox 1",
@@ -48,12 +48,15 @@
     "DADDYLIVE:Sky Comedy UK",
     "DADDYLIVE:Sky Showcase UK",
     "DADDYLIVE:Sky Sport 3 NZ@melbourne city melbourne victory",
+    "DADDYLIVE:SuperSport Football@sassuolo parma",
     "DADDYLIVE:TNT Sports 1 UK@melbourne city melbourne victory",
     "DADDYLIVE:TNT Sports 6 UK",
     "DADDYLIVE:TNT Sports 7 UK",
     "DADDYLIVE:TNT Sports 8 UK",
     "DADDYLIVE:TNT Sports 9 UK",
+    "DADDYLIVE:TV4 Fotball@sassuolo parma",
     "DADDYLIVE:WWE Network",
+    "DADDYLIVE:beIN SPORTS Australia 3@sassuolo parma",
     "DADDYLIVE:beIN Sports 1",
     "DADDYLIVE:beIN Sports 2",
     "DADDYLIVE:beIN Sports 3",
@@ -75,7 +78,8 @@
     "PLEX:Unbeaten",
     "PLEX:World Surf League 24/7",
     "PLEX:XFC TV",
-    "PLEX:pocket.watch Game-On"
+    "PLEX:pocket.watch Game-On",
+    "VIPROW:beIN SPORTS@sassuolo parma"
   ],
   "links": [],
   "reports": "gs-q-3px0rqe8ufulrj96"
