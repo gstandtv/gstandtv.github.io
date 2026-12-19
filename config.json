@@ -6,7 +6,7 @@
     "https://nflbox.me": "https://nflbox.sx"
   },
   "off": [],
-  "updated": "2026-12-19T06:46:06Z",
+  "updated": "2026-12-19T07:16:23Z",
   "hide": [
     "BOXNET:NBABox",
     "BOXNET:NBABox 1",
@@ -26,6 +26,7 @@
     "BOXNET:NHLBox@vegas golden knights new york islanders",
     "BOXNET:SoccerBox",
     "BOXNET:SoccerBox 1",
+    "CDNLIVE:Sky Sport 4 NZ@brisbane roar western sydney wanderers",
     "CDNLIVE:Stan Sport 10 AU",
     "CDNLIVE:Stan Sport 11 AU",
     "CDNLIVE:Stan Sport 12 AU",
@@ -40,6 +41,7 @@
     "CDNLIVE:Stan Sport 6 AU",
     "CDNLIVE:Stan Sport 7 AU",
     "CDNLIVE:Stan Sport 9 AU",
+    "CDNLIVE:TNT Sports 2 UK@brisbane roar western sydney wanderers",
     "CRICWATCH:CricWatch 2@premier league auction",
     "CRICWATCH:CricWatch 3@premier league auction",
     "DADDYLIVE:5 USA",
