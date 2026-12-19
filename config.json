@@ -6,7 +6,7 @@
     "https://nflbox.me": "https://nflbox.sx"
   },
   "off": [],
-  "updated": "2026-12-19T00:52:51Z",
+  "updated": "2026-12-19T01:21:18Z",
   "hide": [
     "BOXNET:NBABox",
     "BOXNET:NBABox 1",
@@ -44,9 +44,16 @@
     "DADDYLIVE:Backup Stream@brooklyn nets orlando magic",
     "DADDYLIVE:Backup Stream@charlotte hornets oklahoma city thunder",
     "DADDYLIVE:Backup Stream@detroit pistons cleveland cavaliers",
+    "DADDYLIVE:Backup Stream@miami heat los angeles clippers",
+    "DADDYLIVE:Backup Stream@milwaukee bucks phoenix suns",
     "DADDYLIVE:DAZN 1 UK",
     "DADDYLIVE:NBA League Pass@brooklyn nets orlando magic",
     "DADDYLIVE:NBA League Pass@detroit pistons cleveland cavaliers",
+    "DADDYLIVE:NBA League Pass@memphis grizzlies houston rockets",
+    "DADDYLIVE:NBA League Pass@miami heat los angeles clippers",
+    "DADDYLIVE:NBA League Pass@milwaukee bucks phoenix suns",
+    "DADDYLIVE:NBA League Pass@minnesota timberwolves los angeles lakers",
+    "DADDYLIVE:NBA League Pass@san antonio spurs chicago bulls",
     "DADDYLIVE:NHL Gamecenter@new york rangers nashville predators",
     "DADDYLIVE:NHL Gamecenter@philadelphia flyers detroit red wings",
     "DADDYLIVE:Sky Comedy UK",
@@ -81,7 +88,8 @@
     "PLEX:Unbeaten",
     "PLEX:World Surf League 24/7",
     "PLEX:XFC TV",
-    "PLEX:pocket.watch Game-On"
+    "PLEX:pocket.watch Game-On",
+    "STREAMFREE:StreamFree 1080p@san antonio spurs chicago bulls"
   ],
   "links": [],
   "reports": "gs-q-3px0rqe8ufulrj96"
