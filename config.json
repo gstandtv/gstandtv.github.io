@@ -6,7 +6,7 @@
     "https://nflbox.me": "https://nflbox.sx"
   },
   "off": [],
-  "updated": "2026-12-19T02:51:58Z",
+  "updated": "2026-12-19T03:16:22Z",
   "hide": [
     "BOXNET:NBABox",
     "BOXNET:NBABox 1",
@@ -17,12 +17,14 @@
     "BOXNET:NHLBox 1@ottawa senators chicago blackhawks",
     "BOXNET:NHLBox 1@philadelphia flyers detroit red wings",
     "BOXNET:NHLBox 1@pittsburgh penguins seattle kraken",
+    "BOXNET:NHLBox 1@vegas golden knights new york islanders",
     "BOXNET:NHLBox@buffalo sabres montreal canadiens",
     "BOXNET:NHLBox@minnesota wild anaheim ducks",
     "BOXNET:NHLBox@new york rangers nashville predators",
     "BOXNET:NHLBox@ottawa senators chicago blackhawks",
     "BOXNET:NHLBox@philadelphia flyers detroit red wings",
     "BOXNET:NHLBox@pittsburgh penguins seattle kraken",
+    "BOXNET:NHLBox@vegas golden knights new york islanders",
     "BOXNET:SoccerBox",
     "BOXNET:SoccerBox 1",
     "CDNLIVE:NBC Universo US@frosinone lazio",
