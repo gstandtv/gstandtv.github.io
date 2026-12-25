@@ -7,12 +7,17 @@ or gofile (needs a sign-in token). fullmatchsports.cc is a second source: a post
 page, a packed script whose word list names the ok.ru video it plays. The two are joined by fixture (the same two teams
 within a few days) and a game neither has on ok.ru is left out.
 
+ok.ru takes videos down, often within days. Each one is looked at here (when it's new, and again about once a day) and a
+copy that has gone is left out, with its game if that was the only one (25 Dec 2026: the newest replay on the list had one
+copy, gone, and all its page in the app could say was "That server isn't working").
+
 footballorgin can take 20-30 s a page, which is why this runs here and not on a Firestick: the apps read one small
 file (and go to the sites themselves only if it's missing or old). Each run reads the newest pages and keeps what it had
 from before (45 days), so a slow or failed run loses nothing.
 
 Usage: python tools/football.py [pages]   (default 3; the first build reads 10)
 """
+import hashlib
 import json
 import os
 import re
@@ -50,6 +55,9 @@ LEAGUES = [
     ("fifa-club-world-cup", "Club World Cup"), ("international-games", "International"), ("friendly-match", "Friendly"),
 ]
 ORDER = ["Full match", "1st half", "2nd half", "Extra time", "Penalties", "Highlights", "Pre-match", "Post-match"]
+CHECKS = 40  # ok.ru videos looked at in one run
+GONE = re.compile(r"не найден|not found|заблокирован|blocked|удал[её]н|deleted|removed", re.I)
+ELSEWHERE = re.compile(r"регион|стран|region|country", re.I)
 
 
 def get(url, referer, timeout=90, tries=2):
@@ -187,6 +195,59 @@ def orgin(page):
     return out
 
 
+def okru_gone(url):
+    """Whether ok.ru says this video is no more (taken down, or blocked for its copyright): its player page then says so
+    where the player's settings would be. None when the page can't be read, or says something else (not shown in the
+    country this runs in, say: that's no word on the countries the apps are in)."""
+    try:
+        page = get(url, "https://ok.ru/", timeout=30, tries=1)
+    except Exception:
+        return None
+    if 'data-options="' in page:
+        return False
+    said = re.search(r'class="vp_video_stub_txt"[^>]*>([^<]*)<', page)
+    words = unescape(said.group(1)) if said else ""
+    return True if GONE.search(words) and not ELSEWHERE.search(words) else None
+
+
+def without_gone(games, checked, hour, look=okru_gone, pause=0.5):
+    """[games] (newest first) less the ok.ru copies that have been taken down, and what's known of each video for the next
+    run ({address: 1 gone, 0 there}). New videos are looked at first, CHECKS a run; one that was there is looked at again
+    in its own hour of the day."""
+    urls = []
+    for g in games:
+        for v in g["videos"]:
+            for parts in v["servers"]:
+                urls += [u for u in parts if u not in urls]
+    again = lambda u: int(hashlib.md5(u.encode()).hexdigest(), 16) % 24 == hour
+    due = ([u for u in urls if u not in checked] + [u for u in urls if checked.get(u) == 0 and again(u)])[:CHECKS]
+    found = {}
+    for u in due:
+        gone = look(u)
+        if gone is not None:
+            found[u] = 1 if gone else 0
+        time.sleep(pause)
+    lost = sum(found.values())
+    # Most of them gone at once is ok.ru turning this server away, not forty takedowns
+    if len(found) >= 8 and lost > len(found) * 0.6:
+        print(f"ok.ru: {lost} of {len(found)} videos look gone at once: not believed")
+    else:
+        checked = {**checked, **found}
+        print(f"ok.ru: {len(found)} of {len(urls)} videos looked at, {lost} taken down")
+    out = []
+    for g in games:
+        vids = []
+        for v in g["videos"]:
+            servers = [s for s in v["servers"] if not any(checked.get(u) == 1 for u in s)]
+            if servers:
+                vids.append({**v, "servers": servers})
+        if vids:
+            out.append({**g, "videos": vids})
+        else:
+            print(f"  left out, every copy taken down: {g['home']} v {g['away']}")
+    return out, {u: n for u, n in checked.items() if u in urls}
+
+
 def fms_okru(post_url):
     """A fullmatchsports post's ok.ru video, from its Full Match tab's player page (None if there isn't one)."""
     page = get(post_url + "?tab=full-match", FMS + "/", timeout=40)
@@ -305,7 +366,8 @@ def main():
     cutoff = now - KEEP_DAYS * 86400
     games = sorted((g for g in games if g["videos"] and g["at"] >= cutoff), key=lambda g: -g["at"])
     known = {k: v for k, v in known.items() if any(k == g["url"] for g in games) or k in {f["url"] for f in extra}}
-    out = {"updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "games": games, "fmsOkru": known}
+    games, checked = without_gone(games, old.get("okru", {}), datetime.now(timezone.utc).hour)
+    out = {"updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "games": games, "fmsOkru": known, "okru": checked}
     # The apps take a file over 12 hours old for a job that's stopped, so a quiet day still gets a new date every 6
     try:
         age = now - datetime.strptime(old.get("updated", ""), "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).timestamp()
