@@ -9,13 +9,11 @@
     "CDNLIVE",
     "WATCHED"
   ],
-  "updated": "2026-12-25T06:44:23Z",
+  "updated": "2026-12-25T14:15:40Z",
   "hide": [
     "BOXNET:NBABox",
     "BOXNET:NBABox 1",
     "BOXNET:NBABox 2",
-    "BOXNET:NFLBox 1@philadelphia eagles houston texans",
-    "BOXNET:NFLBox@philadelphia eagles houston texans",
     "BOXNET:SoccerBox",
     "BOXNET:SoccerBox 1",
     "CDNLIVE:Stan Sport 10 AU",
