@@ -213,7 +213,9 @@ def okru_gone(url):
 def without_gone(games, checked, hour, look=okru_gone, pause=0.5):
     """[games] (newest first) less the ok.ru copies that have been taken down, and what's known of each video for the next
     run ({address: 1 gone, 0 there}). New videos are looked at first, CHECKS a run; one that was there is looked at again
-    in its own hour of the day."""
+    in its own hour of the day. Two that were there last time go along as a control: with one of them still there, ok.ru
+    is answering this server properly and the rest is believed, however many have gone (25 Dec 2026, the first run: 21
+    of the 40 looked at, every one gone when looked at from home too; the older the video, the likelier)."""
     urls = []
     for g in games:
         for v in g["videos"]:
@@ -221,6 +223,7 @@ def without_gone(games, checked, hour, look=okru_gone, pause=0.5):
                 urls += [u for u in parts if u not in urls]
     again = lambda u: int(hashlib.md5(u.encode()).hexdigest(), 16) % 24 == hour
     due = ([u for u in urls if u not in checked] + [u for u in urls if checked.get(u) == 0 and again(u)])[:CHECKS]
+    due += [u for u in urls if checked.get(u) == 0 and u not in due][:2]
     found = {}
     for u in due:
         gone = look(u)
@@ -228,9 +231,9 @@ def without_gone(games, checked, hour, look=okru_gone, pause=0.5):
             found[u] = 1 if gone else 0
         time.sleep(pause)
     lost = sum(found.values())
-    # Most of them gone at once is ok.ru turning this server away, not forty takedowns
-    if len(found) >= 8 and lost > len(found) * 0.6:
-        print(f"ok.ru: {lost} of {len(found)} videos look gone at once: not believed")
+    # Every one of them gone at once, the control too, is ok.ru turning this server away, not forty takedowns
+    if len(found) >= 8 and lost == len(found):
+        print(f"ok.ru: all {lost} videos looked at seem gone: not believed")
     else:
         checked = {**checked, **found}
         print(f"ok.ru: {len(found)} of {len(urls)} videos looked at, {lost} taken down")
