@@ -1,0 +1,45 @@
+{
+  "name": "GrandStand",
+  "identifier": "io.github.gstandtv",
+  "sourceURL": "https://gstandtv.github.io/ios/source.json",
+  "iconURL": "https://gstandtv.github.io/ios/icon.png",
+  "tintColor": "#0094FE",
+  "website": "https://gstandtv.github.io/ios/",
+  "apps": [
+    {
+      "name": "GrandStand",
+      "bundleIdentifier": "tv.grandstand.ios",
+      "developerName": "GrandStand",
+      "subtitle": "Live sport, TV, movies and replays",
+      "iconURL": "https://gstandtv.github.io/ios/icon.png",
+      "tintColor": "#0094FE",
+      "category": "entertainment",
+      "localizedDescription": "Live sport from every source in one place, free-to-air and sports channels, Twitch, full-game replays, and movies and TV shows (with a TorBox account).",
+      "versions": [
+        {
+          "version": "0.1.28",
+          "buildVersion": "29",
+          "size": 20904033,
+          "date": "2026-12-16T06:02:06Z",
+          "downloadURL": "https://gstandtv.github.io/ios/GrandStand-0.1.28.ipa",
+          "localizedDescription": "American live TV fixed: sorry about this one. We found a problem that stopped some US, UK and Canadian channels from playing, and it's now patched.",
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "0.1.27",
+          "buildVersion": "28",
+          "size": 20904197,
+          "date": "2026-12-16T05:40:31Z",
+          "downloadURL": "https://gstandtv.github.io/ios/GrandStand-0.1.27.ipa",
+          "localizedDescription": "Link results now show as each one comes in, instead of all at the end. Italian channels are left out of a game's links, as on the Firestick.",
+          "minOSVersion": "16.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
+    }
+  ],
+  "news": []
+}

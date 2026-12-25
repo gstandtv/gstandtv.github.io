@@ -1,0 +1,8 @@
+{
+  "versionCode": 77,
+  "versionName": "0.5.70",
+  "apk": "https://gstandtv.github.io/GrandStand-0.5.70.apk",
+  "sha256": "3fa4be5c133388e878565428e7cad76ef63935da9b2b3bfe675bcebfee139e96",
+  "size": 50450925,
+  "notes": "Fewer skipped links: the link you pick now starts instead of jumping to the next one, most of all on busy US sport nights."
+}
