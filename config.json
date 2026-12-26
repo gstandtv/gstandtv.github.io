@@ -9,7 +9,7 @@
     "CDNLIVE",
     "WATCHED"
   ],
-  "updated": "2026-12-26T10:19:16Z",
+  "updated": "2026-12-26T10:34:40Z",
   "hide": [
     "BOXNET:NBABox",
     "BOXNET:NBABox 1",
@@ -21,6 +21,7 @@
     "BOXNET:SoccerBox",
     "BOXNET:SoccerBox 1",
     "BOXNET:SoccerBox 4@western sydney wanderers newcastle jets",
+    "BOXNET:SoccerBox 5@western sydney wanderers newcastle jets",
     "BUFFSTREAMS:BuffStreams 1@denver broncos buffalo bills",
     "BUFFSTREAMS:BuffStreams 1@seattle seahawks los angeles rams",
     "CDNLIVE:Stan Sport 10 AU",
@@ -79,7 +80,6 @@
     "PLEX:World Surf League 24/7",
     "PLEX:XFC TV",
     "PLEX:pocket.watch Game-On",
-    "VIPROW:Sky Sports+ UK@los angeles lakers philadelphia 76ers",
     "VIPROW:VipRow 1@seattle seahawks los angeles rams"
   ],
   "links": [],
