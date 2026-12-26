@@ -10,7 +10,7 @@
     "STREAMFREE",
     "WATCHED"
   ],
-  "updated": "2026-12-26T17:33:31Z",
+  "updated": "2026-12-26T17:49:03Z",
   "hide": [
     "BOXNET:NBABox",
     "BOXNET:NBABox 1",
@@ -19,6 +19,7 @@
     "BOXNET:SoccerBox",
     "BOXNET:SoccerBox 1",
     "BOXNET:SoccerBox 2@aston villa leeds united",
+    "BOXNET:SoccerBox 2@hull city liverpool",
     "BOXNET:SoccerBox 4@western sydney wanderers newcastle jets",
     "BOXNET:SoccerBox 5@western sydney wanderers newcastle jets",
     "CDNLIVE:Stan Sport 10 AU",
