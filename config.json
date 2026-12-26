@@ -10,7 +10,7 @@
     "STREAMFREE",
     "WATCHED"
   ],
-  "updated": "2026-12-26T17:49:03Z",
+  "updated": "2026-12-26T20:19:45Z",
   "hide": [
     "BOXNET:NBABox",
     "BOXNET:NBABox 1",
@@ -20,6 +20,7 @@
     "BOXNET:SoccerBox 1",
     "BOXNET:SoccerBox 2@aston villa leeds united",
     "BOXNET:SoccerBox 2@hull city liverpool",
+    "BOXNET:SoccerBox 2@newcastle united manchester city",
     "BOXNET:SoccerBox 4@western sydney wanderers newcastle jets",
     "BOXNET:SoccerBox 5@western sydney wanderers newcastle jets",
     "CDNLIVE:Stan Sport 10 AU",
@@ -82,6 +83,7 @@
     "VIPROW:Premier Sports 1 Ireland@tottenham hotspur afc bournemouth",
     "VIPROW:TNT Sports 1 UK@aston villa leeds united",
     "VIPROW:TNT Sports 1 UK@fulham brighton and hove albion",
+    "VIPROW:TNT Sports 1 UK@newcastle united manchester city",
     "VIPROW:TNT Sports 11 UK@tottenham hotspur afc bournemouth",
     "VIPROW:TNT Sports 2 UK@everton sunderland",
     "VIPROW:TNT Sports 5 UK@ipswich town brentford",
