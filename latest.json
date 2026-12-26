@@ -1,8 +1,8 @@
 {
-  "versionCode": 77,
-  "versionName": "0.5.70",
-  "apk": "https://gstandtv.github.io/GrandStand-0.5.70.apk",
-  "sha256": "3fa4be5c133388e878565428e7cad76ef63935da9b2b3bfe675bcebfee139e96",
-  "size": 50450925,
-  "notes": "Fewer skipped links: the link you pick now starts instead of jumping to the next one, most of all on busy US sport nights."
+  "versionCode": 78,
+  "versionName": "0.5.71",
+  "apk": "https://github.com/gstandtv/gstandtv.github.io/releases/download/v0.5.71/GrandStand-0.5.71.apk",
+  "sha256": "a84b81903afe6e5600c3ad3dfa8347d86ac91ba3e058273441002226b0d9de76",
+  "size": 50343966,
+  "notes": "Best links first: streams on the big games are now checked every 15 minutes and the best are marked Our pick. Quicker to start, dead links skipped in seconds, fewer crashes on older Fire Sticks, plus Wrestling and Classic replays, Surfing and Other Sports."
 }
