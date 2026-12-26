@@ -7,11 +7,10 @@
   },
   "off": [
     "CDNLIVE",
-    "RUGBYBOX",
     "STREAMFREE",
     "WATCHED"
   ],
-  "updated": "2026-12-26T17:18:01Z",
+  "updated": "2026-12-26T17:33:31Z",
   "hide": [
     "BOXNET:NBABox",
     "BOXNET:NBABox 1",
