@@ -10,7 +10,7 @@
     "STREAMFREE",
     "WATCHED"
   ],
-  "updated": "2026-12-26T22:05:10Z",
+  "updated": "2026-12-26T22:35:12Z",
   "hide": [
     "BOXNET:NBABox",
     "BOXNET:NBABox 1",
@@ -82,7 +82,9 @@
     "VIPROW:TNT Sports 2 UK@everton sunderland",
     "VIPROW:TNT Sports 5 UK@ipswich town brentford",
     "VIPROW:VipRow 1@illinois north carolina",
-    "VIPROW:VipRow 1@virginia northwestern"
+    "VIPROW:VipRow 1@virginia northwestern",
+    "VIPROW:VipRow 3@illinois north carolina",
+    "VIPROW:VipRow 5@illinois north carolina"
   ],
   "links": [],
   "reports": "gs-q-3px0rqe8ufulrj96"
