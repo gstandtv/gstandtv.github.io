@@ -10,7 +10,7 @@
     "STREAMFREE",
     "WATCHED"
   ],
-  "updated": "2026-12-26T15:04:56Z",
+  "updated": "2026-12-26T15:20:42Z",
   "hide": [
     "BOXNET:NBABox",
     "BOXNET:NBABox 1",
@@ -78,7 +78,12 @@
     "PLEX:XFC TV",
     "PLEX:pocket.watch Game-On",
     "VIPROW:Link 8@aston villa leeds united",
-    "VIPROW:TNT Sports 1 UK@aston villa leeds united"
+    "VIPROW:Premier Sports 1 Ireland@tottenham hotspur afc bournemouth",
+    "VIPROW:TNT Sports 1 UK@aston villa leeds united",
+    "VIPROW:TNT Sports 1 UK@fulham brighton and hove albion",
+    "VIPROW:TNT Sports 11 UK@tottenham hotspur afc bournemouth",
+    "VIPROW:TNT Sports 2 UK@everton sunderland",
+    "VIPROW:TNT Sports 5 UK@ipswich town brentford"
   ],
   "links": [],
   "reports": "gs-q-3px0rqe8ufulrj96"
