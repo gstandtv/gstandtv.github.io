@@ -9,17 +9,14 @@
     "CDNLIVE",
     "WATCHED"
   ],
-  "updated": "2026-12-26T06:02:55Z",
+  "updated": "2026-12-26T06:32:34Z",
   "hide": [
     "BOXNET:NBABox",
     "BOXNET:NBABox 1",
     "BOXNET:NBABox 2",
-    "BOXNET:NFLBox 1@chicago bears green bay packers",
     "BOXNET:NFLBox 1@denver broncos buffalo bills",
     "BOXNET:NFLBox 1@seattle seahawks los angeles rams",
-    "BOXNET:NFLBox 2@chicago bears green bay packers",
     "BOXNET:NFLBox 2@denver broncos buffalo bills",
-    "BOXNET:NFLBox@chicago bears green bay packers",
     "BOXNET:NFLBox@denver broncos buffalo bills",
     "BOXNET:NFLBox@seattle seahawks los angeles rams",
     "BOXNET:SoccerBox",
