@@ -7,9 +7,10 @@
   },
   "off": [
     "CDNLIVE",
+    "STREAMFREE",
     "WATCHED"
   ],
-  "updated": "2026-12-26T11:32:46Z",
+  "updated": "2026-12-26T12:02:43Z",
   "hide": [
     "BOXNET:NBABox",
     "BOXNET:NBABox 1",
@@ -37,13 +38,11 @@
     "CDNLIVE:Stan Sport 7 AU",
     "CDNLIVE:Stan Sport 9 AU",
     "CDNLIVE:TNT Sports 2 UK@adelaide united newcastle jets",
-    "CRICWATCH:CricWatch 1@australia new zealand",
     "CRICWATCH:CricWatch 1@perth scorchers melbourne stars",
     "CRICWATCH:CricWatch 1@south africa england",
     "CRICWATCH:CricWatch 1@sydney sixers brisbane heat",
     "CRICWATCH:CricWatch 2@premier league auction",
     "CRICWATCH:CricWatch 3@premier league auction",
-    "CRICWATCH:CricWatch@australia new zealand",
     "CRICWATCH:CricWatch@perth scorchers melbourne stars",
     "CRICWATCH:CricWatch@south africa england",
     "CRICWATCH:CricWatch@sydney sixers brisbane heat",
