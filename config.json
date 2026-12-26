@@ -9,7 +9,7 @@
     "CDNLIVE",
     "WATCHED"
   ],
-  "updated": "2026-12-26T02:18:54Z",
+  "updated": "2026-12-26T03:03:40Z",
   "hide": [
     "BOXNET:NBABox",
     "BOXNET:NBABox 1",
@@ -78,7 +78,8 @@
     "PLEX:World Surf League 24/7",
     "PLEX:XFC TV",
     "PLEX:pocket.watch Game-On",
-    "VIPROW:Sky Sports+ UK@los angeles lakers philadelphia 76ers"
+    "VIPROW:Sky Sports+ UK@los angeles lakers philadelphia 76ers",
+    "VIPROW:VipRow 1@seattle seahawks los angeles rams"
   ],
   "links": [],
   "reports": "gs-q-3px0rqe8ufulrj96"
