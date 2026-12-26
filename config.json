@@ -10,7 +10,7 @@
     "STREAMFREE",
     "WATCHED"
   ],
-  "updated": "2026-12-26T12:02:43Z",
+  "updated": "2026-12-26T12:49:22Z",
   "hide": [
     "BOXNET:NBABox",
     "BOXNET:NBABox 1",
@@ -20,6 +20,7 @@
     "BOXNET:NFLBox@seattle seahawks los angeles rams",
     "BOXNET:SoccerBox",
     "BOXNET:SoccerBox 1",
+    "BOXNET:SoccerBox 2@aston villa leeds united",
     "BOXNET:SoccerBox 4@western sydney wanderers newcastle jets",
     "BOXNET:SoccerBox 5@western sydney wanderers newcastle jets",
     "BUFFSTREAMS:BuffStreams 1@seattle seahawks los angeles rams",
@@ -79,6 +80,8 @@
     "PLEX:World Surf League 24/7",
     "PLEX:XFC TV",
     "PLEX:pocket.watch Game-On",
+    "VIPROW:Link 8@aston villa leeds united",
+    "VIPROW:TNT Sports 1 UK@aston villa leeds united",
     "VIPROW:VipRow 1@seattle seahawks los angeles rams"
   ],
   "links": [],
