@@ -10,7 +10,7 @@
     "STREAMFREE",
     "WATCHED"
   ],
-  "updated": "2026-12-27T18:10:50Z",
+  "updated": "2026-12-27T18:26:00Z",
   "hide": [
     "BOXNET:NBABox",
     "BOXNET:NBABox 1",
@@ -18,6 +18,12 @@
     "BOXNET:SoccerBox",
     "BOXNET:SoccerBox 1",
     "BOXNET:SoccerBox 4@adelaide united central coast mariners",
+    "BUFFSTREAMS:BuffStreams 1@atlanta falcons tampa bay buccaneers",
+    "BUFFSTREAMS:BuffStreams 1@baltimore ravens cleveland browns",
+    "BUFFSTREAMS:BuffStreams 1@miami dolphins los angeles chargers",
+    "BUFFSTREAMS:BuffStreams 1@new orleans saints arizona cardinals",
+    "BUFFSTREAMS:BuffStreams 1@new york jets new england patriots",
+    "BUFFSTREAMS:BuffStreams 1@pittsburgh steelers carolina panthers",
     "CDNLIVE:Stan Sport 10 AU",
     "CDNLIVE:Stan Sport 11 AU",
     "CDNLIVE:Stan Sport 12 AU",
