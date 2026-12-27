@@ -10,7 +10,7 @@
     "STREAMFREE",
     "WATCHED"
   ],
-  "updated": "2026-12-27T16:35:35Z",
+  "updated": "2026-12-27T16:50:39Z",
   "hide": [
     "BOXNET:NBABox",
     "BOXNET:NBABox 1",
@@ -68,7 +68,8 @@
     "PLEX:World Surf League 24/7",
     "PLEX:XFC TV",
     "PLEX:pocket.watch Game-On",
-    "VIPROW:TNT Sports 1 UK@coventry chelsea"
+    "VIPROW:TNT Sports 1 UK@coventry chelsea",
+    "VIPROW:TNT Sports 1 UK@manchester united nottingham forest"
   ],
   "links": [],
   "reports": "gs-q-3px0rqe8ufulrj96"
