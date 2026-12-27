@@ -7,10 +7,9 @@
   },
   "off": [
     "CDNLIVE",
-    "STREAMFREE",
     "WATCHED"
   ],
-  "updated": "2026-12-27T20:28:23Z",
+  "updated": "2026-12-27T20:31:13Z",
   "hide": [
     "BOXNET:NBABox",
     "BOXNET:NBABox 1",
