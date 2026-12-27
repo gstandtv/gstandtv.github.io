@@ -10,7 +10,7 @@
     "STREAMFREE",
     "WATCHED"
   ],
-  "updated": "2026-12-27T14:06:22Z",
+  "updated": "2026-12-27T14:21:46Z",
   "hide": [
     "BOXNET:NBABox",
     "BOXNET:NBABox 1",
@@ -67,7 +67,8 @@
     "PLEX:Unbeaten",
     "PLEX:World Surf League 24/7",
     "PLEX:XFC TV",
-    "PLEX:pocket.watch Game-On"
+    "PLEX:pocket.watch Game-On",
+    "VIPROW:TNT Sports 1 UK@coventry chelsea"
   ],
   "links": [],
   "reports": "gs-q-3px0rqe8ufulrj96"
