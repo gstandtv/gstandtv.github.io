@@ -10,7 +10,7 @@
     "CDNLIVE",
     "WATCHED"
   ],
-  "updated": "2026-12-28T08:18:04Z",
+  "updated": "2026-12-28T08:33:05Z",
   "hide": [
     "BOXNET:NBABox",
     "BOXNET:NBABox 1",
@@ -19,6 +19,7 @@
     "BOXNET:SoccerBox",
     "BOXNET:SoccerBox 1",
     "BOXNET:TNT Sports 1 UK (backup)@australia new zealand",
+    "BOXNET:TNT Sports 1 UK (backup)@sydney macarthur",
     "BUFFSTREAMS:BuffStreams 1@dallas cowboys jacksonville jaguars",
     "BUFFSTREAMS:BuffStreams 1@kansas city chiefs san francisco 49ers",
     "CDNLIVE:Stan Sport 10 AU",
