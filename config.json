@@ -9,7 +9,7 @@
     "CDNLIVE",
     "WATCHED"
   ],
-  "updated": "2026-12-28T01:25:35Z",
+  "updated": "2026-12-28T01:42:30Z",
   "hide": [
     "BOXNET:NBABox",
     "BOXNET:NBABox 1",
@@ -18,6 +18,7 @@
     "BOXNET:SoccerBox 1",
     "BUFFSTREAMS:BuffStreams 1@atlanta falcons tampa bay buccaneers",
     "BUFFSTREAMS:BuffStreams 1@baltimore ravens cleveland browns",
+    "BUFFSTREAMS:BuffStreams 1@dallas cowboys jacksonville jaguars",
     "BUFFSTREAMS:BuffStreams 1@kansas city chiefs san francisco 49ers",
     "BUFFSTREAMS:BuffStreams 1@miami dolphins los angeles chargers",
     "BUFFSTREAMS:BuffStreams 1@new orleans saints arizona cardinals",
