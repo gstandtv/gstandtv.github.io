@@ -4,13 +4,14 @@
     "https://nbabox.me": "https://nbabox.im",
     "https://nhlbox.me": "https://nhlbox.tv",
     "https://nflbox.me": "https://nflbox.sx",
-    "https://streamfree.top": "https://strmfree.st"
+    "https://streamfree.top": "https://strmfree.st",
+    "https://i.mjh.nz/SamsungTVPlus/.channels.json": "https://gstandtv.github.io/samsung-movies.json"
   },
   "off": [
     "CDNLIVE",
     "WATCHED"
   ],
-  "updated": "2026-12-28T22:20:32Z",
+  "updated": "2026-12-28T22:23:23Z",
   "hide": [
     "BOXNET:NBABox",
     "BOXNET:NBABox 1",
