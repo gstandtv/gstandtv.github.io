@@ -3,13 +3,14 @@
   "moves": {
     "https://nbabox.me": "https://nbabox.im",
     "https://nhlbox.me": "https://nhlbox.tv",
-    "https://nflbox.me": "https://nflbox.sx"
+    "https://nflbox.me": "https://nflbox.sx",
+    "https://streamfree.top": "https://strmfree.st"
   },
   "off": [
     "CDNLIVE",
     "WATCHED"
   ],
-  "updated": "2026-12-28T08:03:00Z",
+  "updated": "2026-12-28T08:15:27Z",
   "hide": [
     "BOXNET:NBABox",
     "BOXNET:NBABox 1",
@@ -55,24 +56,19 @@
     "IPTV:ACE TV",
     "IPTV:AMC USA",
     "IPTV:All Reality by WE tv",
-    "IPTV:Bob's Burgers",
     "IPTV:CBS Sports Golazo",
     "IPTV:CBS Sports Golazo Network US",
     "IPTV:Disney Channel EMEA",
     "IPTV:ESPN News US",
-    "IPTV:Family Guy",
     "IPTV:Grit Channel",
     "IPTV:History Asia",
     "IPTV:JimJam Europe",
     "IPTV:NBA TV HD",
-    "IPTV:South Park",
     "IPTV:Space Live powered by sen",
-    "IPTV:Stargate",
     "IPTV:TLC",
     "IPTV:TNT HD",
     "IPTV:TSN1",
     "IPTV:TSN2",
-    "IPTV:The Simpsons",
     "IPTV:Toon Time",
     "IPTV:Universal Kids USA",
     "PLEX:Beyblade",
