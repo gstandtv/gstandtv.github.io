@@ -11,12 +11,13 @@
     "CDNLIVE",
     "WATCHED"
   ],
-  "updated": "2026-12-29T07:17:59Z",
+  "updated": "2026-12-29T07:47:59Z",
   "hide": [
     "BOXNET:BBC Two UK",
     "BOXNET:NBABox",
     "BOXNET:NBABox 1",
     "BOXNET:NBABox 2",
+    "BOXNET:Sky Sports Main Event UK (backup)@south africa england",
     "BOXNET:SoccerBox",
     "BOXNET:SoccerBox 1",
     "BUFFSTREAMS:BuffStreams 1@detroit lions new york giants",
