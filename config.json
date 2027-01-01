@@ -11,7 +11,7 @@
     "CDNLIVE",
     "WATCHED"
   ],
-  "updated": "2027-01-01T02:07:46Z",
+  "updated": "2027-01-01T02:26:07Z",
   "hide": [
     "BOXNET:BBC Two UK",
     "BOXNET:NBABox",
@@ -81,7 +81,8 @@
     "PLEX:Unbeaten",
     "PLEX:World Surf League 24/7",
     "PLEX:XFC TV",
-    "PLEX:pocket.watch Game-On"
+    "PLEX:pocket.watch Game-On",
+    "STREAMFREE:StreamFree 1080p@phoenix suns new york knicks"
   ],
   "links": [],
   "reports": "gs-q-3px0rqe8ufulrj96"
