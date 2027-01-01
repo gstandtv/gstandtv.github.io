@@ -9,9 +9,10 @@
   },
   "off": [
     "CDNLIVE",
+    "TVNOW",
     "WATCHED"
   ],
-  "updated": "2027-01-01T20:35:24Z",
+  "updated": "2027-01-01T20:41:03Z",
   "hide": [
     "BOXNET:BBC Two UK",
     "BOXNET:NBABox",
