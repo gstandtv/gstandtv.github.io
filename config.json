@@ -12,7 +12,7 @@
     "TVNOW",
     "WATCHED"
   ],
-  "updated": "2027-01-02T14:04:53Z",
+  "updated": "2027-01-02T14:21:39Z",
   "hide": [
     "BOXNET:BBC Two UK",
     "BOXNET:NBABox",
@@ -257,7 +257,9 @@
     "PLEX:XFC TV",
     "PLEX:pocket.watch Game-On",
     "VIPROW:TNT Sports 1 UK@cagliari genoa",
-    "VIPROW:TNT Sports 6 UK@rayo vallecano atletico madrid"
+    "VIPROW:TNT Sports 6 UK@rayo vallecano atletico madrid",
+    "VIPROW:TNT Sports 7 UK@fiorentina lazio",
+    "VIPROW:TNT Sports 8 UK@torino venezia"
   ],
   "links": [],
   "reports": "gs-q-3px0rqe8ufulrj96"
