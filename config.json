@@ -12,13 +12,14 @@
     "TVNOW",
     "WATCHED"
   ],
-  "updated": "2027-01-02T08:34:08Z",
+  "updated": "2027-01-02T08:52:29Z",
   "hide": [
     "BOXNET:BBC Two UK",
     "BOXNET:NBABox",
     "BOXNET:NBABox 1",
     "BOXNET:NBABox 2",
     "BOXNET:Racer TV USA",
+    "BOXNET:Sky Sport 3 NZ (backup)@sydney brisbane roar",
     "BOXNET:Sky Sports+ UK (backup)@brisbane heat hobart hurricanes",
     "BOXNET:SoccerBox",
     "BOXNET:SoccerBox 1",
