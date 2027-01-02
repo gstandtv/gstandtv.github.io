@@ -12,7 +12,7 @@
     "TVNOW",
     "WATCHED"
   ],
-  "updated": "2027-01-02T13:04:47Z",
+  "updated": "2027-01-02T13:22:20Z",
   "hide": [
     "BOXNET:BBC Two UK",
     "BOXNET:NBABox",
@@ -256,7 +256,8 @@
     "PLEX:World Surf League 24/7",
     "PLEX:XFC TV",
     "PLEX:pocket.watch Game-On",
-    "VIPROW:TNT Sports 1 UK@cagliari genoa"
+    "VIPROW:TNT Sports 1 UK@cagliari genoa",
+    "VIPROW:TNT Sports 6 UK@rayo vallecano atletico madrid"
   ],
   "links": [],
   "reports": "gs-q-3px0rqe8ufulrj96"
